@@ -1,8 +1,16 @@
 # Track A · 静态 STRING v12 先验无污染软否决与事故对照
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)
 
 **② 潜空间锚定插值（无重训）**　在冻结的原版 Base 检查点上，利用外部静态 STRING v12 蛋白互作先验（`ExtBio`）或对照共表达（`CtrlCoExp`）为隐藏单靶构造潜空间锚点，并通过可见条件一致性门控（SoftVeto）决定是否否决不匹配的静态先验。绝不使用测试集构造先验。
+
+<a id="figures"></a>
+
+## 结果图
+
+[放大图](../plots/method_TrackA_SoftVeto.png)
+
+![Track A 双库逐方向 ΔCosine 对比、软否决止损与 Legacy 事故对照](../plots/method_TrackA_SoftVeto.png)
 
 ## 一、无污染潜空间锚定（Clean Latent Anchor，正式有效结果）
 
@@ -42,4 +50,4 @@
 
 逐组原始数据见 [data/track_a_groups.csv](../data/track_a_groups.csv)。
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)

@@ -1,6 +1,6 @@
 # 六大生物背景 × 84 方向跨背景泛化全景
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
 本页汇总 **2 个主基准背景（24 方向）** 与 **4 个全新独立生物背景（60 方向）** 的三大核心验证：
 1. **主干机制泛化（Stage 7 + Stage 6）**：`N09（NoLN + StepEMA）` vs 同起点 `Base`；
@@ -28,6 +28,10 @@
 - **最显著外推收益**：在极低基线背景 `GSE90063_K562_13d`（Base 均值仅 `0.074173`）上，N09 暴涨 **+0.131367**（至 `0.205539`，17/18 方向上涨，51/54 组胜出，Wilcoxon `p = 8.53e-10`），同时三靶/单靶范数比由 `2.41` 恢复至 `3.92`。
 - **如实披露 `BMDC LPS 3h` 反例边界**：在该背景上 N09 的 Cosine logFC 18/18 方向全胜（+0.033612，45/54 组胜出），但 **胜公共均值从 16/54 跌至 7/54**，`same_r` 微降 `-0.003566`，且可加性相对误差由 `0.581` 升至 `0.727`——表明强共线急性炎症响应下，提升总体方向并不等价于提升单靶独有区分度。
 - **零增长边界**：在 `GSE211862_rep1_72h` 上，ΔCosine 几乎持平（`+0.000122`，置换 `p = 0.985`），但 RMSE 仍稳健下降 `-0.002888`（10/12 方向改善）。
+
+<a id="figures"></a>
+
+[放大图](plots/contexts6_n09_vs_base.png)
 
 ![六背景 N09 vs Base 泛化实测](plots/contexts6_n09_vs_base.png)
 
@@ -94,6 +98,8 @@
 - **核心结论**：`Stage2_CondFlowRes` 在 **6/6 背景**均保持与 `Base` 完全一致的 Cosine 与 RMSE（零退步），同时在 **6/6 背景**的基因方差谱相关 `var_r` 与 Top-50 协方差 Frobenius 误差 `cov Fro` 上全面优于零训练 `MeanCorr`，在 **5/6 背景**的 Top-50 边际 Wasserstein-1 距离 `W1` 上更低（仅 GSE90063 主 12 向为 0.2050 vs 0.2036，几乎持平）。
 - **与外部 `LA+FMM` 对比**：单变量逐基因流匹配 `FMM_NonNeg_MeanCorr` 在全部 6 个背景均出现严重欠离散（方差比仅 0.14–0.37），`logvar MAE` 高达 1.18–2.41（较 `Stage2_CondFlowRes` 的 0.10–0.34 差一个数量级），证实逐基因边际流无法恢复单细胞高阶联合分布。
 
+[放大图](plots/contexts6_condflow_dist.png)
+
 ![六背景单细胞分布保真对比](plots/contexts6_condflow_dist.png)
 
 <a id="trackc"></a>
@@ -116,6 +122,8 @@
 - **`D_sub` 与 `D_tri` 跨背景稳健成立**：在主 24 向合并上，`D_tri` 的 Spearman ρ = **+0.742**（置换 `p = 0.0001`，Top-25% 最差方向 AUROC = **0.806**）；在独立外推的四新背景 60 向合并上，`D_sub` 复现出 ρ = **+0.719**（置换 `p = 0.0001`，AUROC = **0.834**），且在 4 个全新背景各自内部全部维持正相关（AUROC 介于 0.723–1.000）。
 - **`R_BC` 被背景内分析严格证伪（辛普森悖论）**：合并跨背景数据时 `R_BC` 看似正相关（all60 ρ = +0.500），但拆解到单一生物背景内部后，`R_BC` 在 GSE90063（ρ = **-0.930**，AUROC = **0.037**）、BMDC 3h（ρ = -0.311，AUROC = 0.231）、K562 13d（ρ = -0.201，AUROC = 0.400）均呈**显著反向**，证明跨背景正相关完全是由背景间整体基线差异制造的假象。
 
+[放大图](plots/track_c_warning_84dirs.png)
+
 ![方向 C 零训练失败预警](plots/track_c_warning_84dirs.png)
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)

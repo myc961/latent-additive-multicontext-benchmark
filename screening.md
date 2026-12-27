@@ -1,6 +1,6 @@
 # v12 Cosine 漏斗与小规模门控全记录
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
 > **口径隔离声明**：本页全部记录均属于**小规模门控初筛（Screening Funnel）**，与首页的 24 方向 × 6 种子全量正式验收严格分表隔离，绝不将初筛增益当作全量结论。
 
@@ -8,6 +8,10 @@
 
 1. **旧门控（Batch 1–4v2，4 折 × 2 种子）**：每库仅取 2 折 × 2 种子 = 4 组快速筛查，暴露出小样本过拟合与重训基线偏移问题——`M11e_Muon_DecOnly` 在旧门控双库大涨（+0.0231 / +0.0529 vs `Base_Official`），但放上全量 144 组后在两库**全部低于封存基线**（`-0.002171` / `-0.004015`，见 [M11e 全量反例页](methods/M11e.md)）。
 2. **硬门控（Batch 5v2–7，8 折 × 3 种子）**：升级为双库最困难 8 折（每库 4 折）× 3 对齐种子 `[314, 2718, 51735]` = 每库 12 组，严格使用与官方 `fit.py` 一致的训练流程并直接配对 `Base_Sealed`。在该硬门控下仅 `N06` 与 `N09` 过线；全量 144 组与 6 背景 84 方向复核证实，唯独 **[N09（NoLN + StepEMA）](methods/N09.md)** 实现跨双库与跨背景的同步改善。
+
+<a id="figures"></a>
+
+[放大图](plots/screening_funnel_v12.png)
 
 ![v12 Cosine 漏斗 27 项初筛与全量复核](plots/screening_funnel_v12.png)
 
@@ -58,4 +62,4 @@
 
 原始初筛明细表见 [data/screening_funnel.csv](data/screening_funnel.csv)。
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)

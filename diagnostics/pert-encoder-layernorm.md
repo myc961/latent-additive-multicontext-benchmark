@@ -1,6 +1,6 @@
 # 新机制 / 漏洞一 · 扰动编码器 LayerNorm 破坏剂量与组合缩放
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
 
 **核心发现**：原版 LatentAdditive 的扰动编码器 `pert_encoder`（两层 MLP）内部包含 **两层无仿射参数的 `nn.LayerNorm(elementwise_affine=False)`**。由于无仿射 LayerNorm 会把任意输入强行标准化为单位均方根球面（恒定 L2 范数），导致单靶（A）、双靶（AB）、三靶（ABC）的扰动编码在进入加性潜空间前丧失自然的幅度缩放关系，迫使下游解码器用扭曲的非线性补偿来近似组合叠加。
 
@@ -28,6 +28,12 @@
   - `N09 vs Base`：`ΔCos = +0.008051`（Wilcoxon `p = 0.0125`，5 精确对齐种子达 `+0.009606`），同时 `ΔRMSE = -0.005976`；
   - **超加性交互项**：`+0.008051 − (+0.008507 − 0.002459) = +0.002003`。
 
+<a id="figures"></a>
+
+## 结果图
+
+[放大图](../plots/factorial_2x2_n09.png)
+
 ![2x2 因子消融与潜空间几何修复](../plots/factorial_2x2_n09.png)
 
 ## 二、潜空间几何机制证据（修正 `z['target']` 口径）
@@ -41,4 +47,4 @@
 - `N09` 并非全能解：在 `GSE90063_BMDC_LPS_3h` 上 Cosine 18/18 方向全胜，但 `win_public_mean` 由 `16/54` 降至 `7/54`；在 `GSE211862` 主库 `panel1/2_Pou5f1` 仍有约 `-0.017` 的 Cosine 负波动；在 `GSE211862_rep1_72h` 上 Cosine 基本持平（`+0.000122`）。
 - 完整 6 背景 84 方向明细见 [六背景全景页](../contexts6.md#contexts) 与 [N09 方法页](../methods/N09.md)。
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)

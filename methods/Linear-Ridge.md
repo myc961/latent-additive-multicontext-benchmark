@@ -1,6 +1,6 @@
 # 外部透明基线 · Linear-Ridge、Linear-DirectSub 与 Ctrl-Only
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)
 
 **独立透明基线**　仅使用训练可见条件（不依赖神经网络潜空间）拟合基因表达层面的线性加性模型，用于界定 LatentAdditive 相对透明线性方法的真实增益边界。所有超参（如岭回归 `ridge_alpha`）仅在可见验证集上选择。
 
@@ -27,4 +27,12 @@
 - **神经网络主干的净价值**：在主两库及 4 个全新背景（共 6 背景）上，原版 LA 的全基因 `Cosine logFC` **6/6 背景全部高于 `Linear-Ridge-Additive-MeanCorr`**（如 GSE90063 `0.7135 vs 0.6609`，GSE211862 `0.6691 vs 0.5956`，BMDC 3h `0.4715 vs 0.3124`），而直接减法 `Linear-DirectSub` 在 GSE90063 上甚至崩塌至 `-0.0208`。
 - **线性基线的局部优势（诚实披露）**：在 `GSE211862_24h`（RMSE `0.1163 vs 0.1224`）与 `GSE211862_72h`（RMSE `0.1248 vs 0.1424`，`same_r` `0.6789 vs 0.5890`，胜公共均值 `36/36 vs 31/36`）上，`Linear-Ridge-Additive-MeanCorr` 在幅度与单靶相对对比上表现出很强的竞争力；在 GSE90063 主库上其 `same_r`（`+0.0477`）亦高于原版 LA（`-0.0053`），但全基因方向显著落后且胜公共均值仍为 `0/72`。
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+<a id="figures"></a>
+
+## 结果图
+
+[放大图](../plots/method_Linear_Ridge.png)
+
+![外部透明基线 Linear-Ridge 与 Ctrl-Only 六背景对比](../plots/method_Linear_Ridge.png)
+
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)

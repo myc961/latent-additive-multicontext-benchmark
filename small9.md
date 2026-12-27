@@ -10,7 +10,7 @@
 
 本页保留历史 P2–P4 九方向子集（每项 9 方向 × 6 种子 = 54 组），供与上一版仓库口径复核。该子集包含在 [GSE90063 全部 12 方向](README.md#ranking)内，不作为独立样本累加。
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
 <a id="ranking"></a>
 
@@ -39,4 +39,4 @@
 | 🟨 [Linear-Ridge（校均）](methods/Linear-Ridge.md) | 外部透明基线 | 0.659781 | **0.380334** | 0.102624 | -0.057970 | 0/9 | 可见条件岭回归线性可加基线＋校均；全基因 Cosine 弱于 LA，GSE90063 same_r 较高。 | [减法失效](diagnostics/target-specificity.md)（外部基线） |
 | 🟨 [Ctrl-Only 对照](methods/Linear-Ridge.md#ctrl-only) | 外部下界 | -0.022293 | 0.513154 | 0.141693 | -0.751472 | 0/9 | 直接以同批训练对照作预测；Cosine 接近 0，用作零信号下界。 | 零扰动下界 |
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)

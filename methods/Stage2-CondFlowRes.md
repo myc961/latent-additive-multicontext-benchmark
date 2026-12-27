@@ -1,6 +1,6 @@
 # Stage2_CondFlowRes 与 Base＋MeanCorr · 单细胞条件残差流
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)
 
 **⑤ 条件残差流（冻结原均值）**　针对[漏洞三 · 批内方差坍缩](../diagnostics/within-batch-variance.md)，完全冻结原版 LatentAdditive 的均值预测，在训练可见条件残差的冻结 PCA 坐标上训练条件残差流（CondFlow），生成扰动条件相关的单细胞残差并执行非负截断与逐基因精确均值回调。评测阶段全程使用各组检查点冻结的 `pca_components` 与 `pca_mean`，绝不在测试集上重拟合 PCA。
 
@@ -29,6 +29,22 @@
 | GSE211862 12向 | MeanCorr | 0.5110 | 0.9383 | 0.6911 | 0.2441 | 15.3314 | 0.4800 |
 | GSE211862 12向 | **Stage2_CondFlowRes** | 0.5359 | 0.8799 | **0.7174** | 0.2505 | **14.0169** | **0.4314** |
 
-6 背景完整对比与图示请见 [六背景全景页](../contexts6.md#dist)。
+<a id="figures"></a>
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+## 结果图
+
+### 六背景高阶单细胞分布净收益（vs MeanCorr 与 Base）
+
+[放大图](../plots/method_Stage2_CondFlowRes.png)
+
+![Stage2_CondFlowRes 六背景高阶单细胞分布净收益](../plots/method_Stage2_CondFlowRes.png)
+
+### 六背景四法分布指标全景对照
+
+[放大图](../plots/contexts6_condflow_dist.png)
+
+![六背景单细胞分布保真对比](../plots/contexts6_condflow_dist.png)
+
+6 背景完整数值表请见 [六背景全景页](../contexts6.md#dist)。
+
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)

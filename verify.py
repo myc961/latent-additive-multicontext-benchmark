@@ -31,6 +31,7 @@ _FORBIDDEN_PARTS = [
 SAFE_RE = re.compile("(?i)(?:" + "|".join(_FORBIDDEN_PARTS) + ")")
 ASCII_PATH_RE = re.compile(r"^[a-zA-Z0-9._/-]+$")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 MAX_FILE_BYTES = 5 * 1024 * 1024
 
 
@@ -58,7 +59,9 @@ def check_files_and_privacy():
 def check_markdown_links():
     md_files = sorted(REPO.rglob("*.md"))
     link_count = 0
+    img_counts = {}
     for md in md_files:
+        rel = md.relative_to(REPO).as_posix()
         txt = md.read_text(encoding="utf-8")
         for target in LINK_RE.findall(txt):
             if target.startswith(("http://", "https://", "mailto:", "#")):
@@ -67,9 +70,56 @@ def check_markdown_links():
             if not path_part:
                 continue
             resolved = (md.parent / path_part).resolve()
-            assert resolved.exists(), f"Broken link in {md.relative_to(REPO)}: {target}"
+            assert resolved.exists(), f"Broken link in {rel}: {target}"
             link_count += 1
+        imgs = []
+        for target in IMG_RE.findall(txt):
+            resolved = (md.parent / target).resolve()
+            assert resolved.exists() and resolved.suffix == ".png", f"Invalid image in {rel}: {target}"
+            imgs.append(resolved.relative_to(REPO).as_posix())
+        img_counts[rel] = imgs
     print(f"[PASS] Markdown relative links & images: {link_count} links across {len(md_files)} pages")
+
+    # Hard assertions on figure placement across all pages
+    method_pages = sorted((REPO / "methods").glob("*.md"))
+    assert len(method_pages) == 11, f"Expected 11 methods/*.md pages, got {len(method_pages)}"
+    for mp in method_pages:
+        rel = mp.relative_to(REPO).as_posix()
+        txt = mp.read_text(encoding="utf-8")
+        assert len(img_counts[rel]) >= 1, f"Method page missing embedded figure: {rel}"
+        assert '<a id="figures"></a>' in txt, f"Method page missing #figures anchor: {rel}"
+        assert "[结果图](#figures)" in txt, f"Method page missing top [结果图](#figures) link: {rel}"
+
+    diag_pages = sorted((REPO / "diagnostics").glob("*.md"))
+    assert len(diag_pages) == 3, f"Expected 3 diagnostics/*.md pages, got {len(diag_pages)}"
+    for dp in diag_pages:
+        rel = dp.relative_to(REPO).as_posix()
+        txt = dp.read_text(encoding="utf-8")
+        assert len(img_counts[rel]) >= 1, f"Diagnostic page missing embedded figure: {rel}"
+        assert '<a id="figures"></a>' in txt, f"Diagnostic page missing #figures anchor: {rel}"
+
+    for page_rel, min_imgs in [("contexts6.md", 3), ("screening.md", 1)]:
+        txt = (REPO / page_rel).read_text(encoding="utf-8")
+        assert len(img_counts[page_rel]) >= min_imgs, f"{page_rel} expected >={min_imgs} imgs, got {len(img_counts[page_rel])}"
+        assert '<a id="figures"></a>' in txt, f"{page_rel} missing #figures anchor"
+
+    all_pngs = {p.relative_to(REPO).as_posix() for p in sorted(PLOTS.glob("*.png"))}
+    assert len(all_pngs) >= 16, f"Expected >=16 PNGs in plots/, got {len(all_pngs)}"
+    plots_idx = "plots/README.md"
+    assert plots_idx in img_counts, "Missing plots/README.md"
+    indexed_pngs = set(img_counts[plots_idx])
+    missing_from_idx = all_pngs - indexed_pngs
+    assert not missing_from_idx, f"PNGs not embedded in plots/README.md: {missing_from_idx}"
+
+    readme_txt = (REPO / "README.md").read_text(encoding="utf-8")
+    assert len(img_counts["README.md"]) == 0, f"README.md should keep figures in hyperlink pages, found {img_counts['README.md']}"
+    for req_link in ["plots/README.md", "diagnostics/pert-encoder-layernorm.md#figures", "contexts6.md#figures"]:
+        assert req_link in readme_txt, f"README.md missing figure entry hyperlink: {req_link}"
+
+    print(
+        f"[PASS] Figure coverage: 11/11 methods/*.md, 3/3 diagnostics/*.md, contexts6.md, screening.md, "
+        f"plots/README.md ({len(indexed_pngs)}/{len(all_pngs)} PNGs), and clean README.md hyperlinks verified"
+    )
 
 
 def recompute_scope_row(df: pd.DataFrame, base_method: str, method: str):

@@ -1,8 +1,8 @@
 # 数据字典与一键复算说明
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
 
-本目录包含驱动全仓库表格与 5 张科研图表的全部机器可读 CSV 原值。所有文件均经 UTF-8 编码、纯 ASCII 路径命名及 `safetext` 隐私零泄漏扫描，单文件体积均小于 500 KB。
+本目录包含驱动全仓库表格与 16 张高清结果图（见 [结果图索引](../plots/README.md)；其中 09/10 训练验证曲线取自对应 Phase 1 收官逐轮原始日志）的全部机器可读 CSV 原值。所有文件均经 UTF-8 编码、纯 ASCII 路径命名及 `safetext` 隐私零泄漏扫描，单文件体积均小于 500 KB。
 
 ## 文件清单（共 13 个 CSV）
 
@@ -34,7 +34,7 @@ python verify.py
 1. 核验全部 13 个 CSV 完整可读且无意外缺失；
 2. 从逐组 CSV 重新计算 `ranking_summary.csv` 中全部 129 行汇总指标，校验最大绝对误差 `< 1e-6`；
 3. 从 `ranking_summary.csv` 核对 `README.md`、`gse211862.md`、`small9.md`、`contexts6.md` 关键主表数值一致；
-4. 检查全部 Markdown 内部相对链接与图片引用 100% 存在、无断链；
+4. 检查全部 Markdown 内部相对链接与图片引用 100% 存在、无断链，并强制断言全部 11 篇 `methods/*.md`、3 篇 `diagnostics/*.md`、`contexts6.md`、`screening.md` 与 `plots/README.md` 均包含有效内嵌结果图；
 5. 对全部文本文件执行 `safetext` 隐私零泄漏正则扫描，并对 `plots/*.png` 执行无元数据与 `PIL.Image.verify()` 图像完整性校验。
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)

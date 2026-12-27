@@ -1,6 +1,6 @@
 # 方法索引、改动位置与文献/设计出处
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
 下表收录本仓库全部正式验收方法、外部基线与全量反例。所有主干改动均保留 LatentAdditive 原版双编码器、潜向量逐维相加与原解码器结构；后处理与外部基线单独标注，不混作主干加模块证据。
 
@@ -19,4 +19,4 @@
 | [09 中心化 Sinkhorn](methods/09.md) | Phase 1 收官 4A | ⑥ OT 损失 | 在批内中心化表达上计算去偏 Sinkhorn 散度损失，试图缓解批内方差坍缩同时不破坏均值。 | 仅训练损失 | [方差坍缩](diagnostics/within-batch-variance.md) |
 | [10 纯 Monge Gap](methods/10.md) | Phase 1 收官 4B | ⑥ OT 损失 | 引入 Monge Gap 传输正则项；固定 16 步迭代求解在 144/144 组均超出 0.001 边缘误差容差（门控未通过），原样留档披露。 | 仅训练损失 | [方差坍缩](diagnostics/within-batch-variance.md)（门控未过） |
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)

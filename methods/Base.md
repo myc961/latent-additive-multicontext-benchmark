@@ -1,6 +1,6 @@
 # 原版 LA（Base_Sealed）· 共同封存基线
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)
 
 **①–⑤ 完整原主干**　PerturBench 官方 LatentAdditive 基线。保留双 MLP 编码器（其中 `pert_encoder` 含两层无仿射 `LayerNorm`）、潜向量逐维相加与原 MLP 解码器。所有主干改进、后处理与外部基线均与本基线在同方向、同种子下严格配对比较。
 
@@ -11,6 +11,14 @@
 | GSE90063（P2–P4 9向） | 9 | 0.717754 | 5.744061 | 0.097151 | — | — | -0.022109 | 9/54 |
 | GSE90063（全部 12向） | 12 | 0.713501 | 5.754629 | 0.098212 | — | — | -0.005253 | 9/72 |
 | GSE211862（全部 12向） | 12 | 0.668908 | 6.560361 | 0.113508 | — | — | 0.880386 | 72/72 |
+
+<a id="figures"></a>
+
+## 结果图
+
+[放大图](../plots/method_Base.png)
+
+![原版 LatentAdditive 六大生物背景基线画像与方差坍缩诊断](../plots/method_Base.png)
 
 ## GSE90063 · 逐方向明细（6 种子均值）
 
@@ -46,4 +54,4 @@
 | `panel4__GSE211862_Hnf1a` | 0.358682 | 6.619620 | 0.162717 | — | — | — | 0.859947 | 6/6 |
 | `panel4__GSE211862_Myod1` | 0.905552 | 7.933263 | 0.178914 | — | — | — | 0.877762 | 6/6 |
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [结果图](#figures)

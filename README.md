@@ -10,7 +10,7 @@
 
 以上诊断覆盖 **2 个主基准背景（24 方向 × 6 种子）** 与 **4 个全新独立生物背景（60 方向 × 3 种子）**，共计 **6 大生物背景、84 个单靶零测方向**。全部正式结果与小规模门控初筛（[初筛漏斗](screening.md)）严格分表分页面，所有数字均由仓库内 [data/](data/README.md) 原始逐组 CSV 自动生成并经 [verify.py](verify.py) 复算核验。
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
 <a id="ranking"></a>
 
@@ -63,7 +63,7 @@
 - **超加性协同**：在 GSE90063 上，单独加 `StepEMA`（N06）仅 +0.000724、单独 `NoLN`（N09a）+0.004691，二者之和为 +0.005415，而组合 **N09 实测 +0.009126**（超加性交互项 **+0.003711**，配对 Wilcoxon `p = 3.05e-8`，62/72 组胜出）。在 GSE211862 上，单用 `NoLN` 为 -0.002459（RMSE 显著降 -0.005564），叠加 `StepEMA` 后 **N09 达 +0.008051**（交互项 **+0.002003**，RMSE 再降至 **-0.005976**）。
 - **机制定位**：`NoLN` 解除两层球面归一化后，GSE90063 三靶/单靶范数比由 1.96 恢复至 **2.62**（逼近线性 3:1），GSE211862 组合可加性相对误差由 0.749 降至 **0.555**（降幅 **25.9%**）；`StepEMA` 稳定无 LN 后的优化轨迹，抑制单靶 `Pou5f1` 震荡。详见 [漏洞一 / 新机制诊断](diagnostics/pert-encoder-layernorm.md)。
 
-![2x2 因子消融与潜空间几何修复](plots/factorial_2x2_n09.png)
+> **结果图入口**：[查看 2×2 因子消融与几何结果图](diagnostics/pert-encoder-layernorm.md#figures) · [在 N09 方法页查看主 24 向与消融图](methods/N09.md#figures) · [全部结果图索引（16 张）](plots/README.md)
 
 <a id="contexts-overview"></a>
 
@@ -84,7 +84,7 @@
 
 \* **如实披露反例边界**：在 `GSE90063 BMDC LPS 3h` 上，N09 的 Cosine logFC 18/18 方向全胜（+0.033612）且 RMSE 下降，但 **胜公共均值由 16/54 降至 7/54**，`same_r` 微降 -0.003566；在主库 `GSE211862` 的 `panel1/2_Pou5f1` 上 N09 仍存在约 -0.017 的负波动。因此 N09 改善了整体扰动方向与幅度，但**尚未单独根除弱效应/强共线靶点的单靶可辨识性问题**。
 
-![六背景 84 方向 N09 vs Base 泛化实测](plots/contexts6_n09_vs_base.png)
+> **结果图入口**：[查看六背景 84 方向结果图（N09 / 分布保真 / 方向 C）](contexts6.md#figures) · [全部结果图索引（16 张）](plots/README.md)
 
 ## 发布范围与历史衔接
 
@@ -96,4 +96,4 @@
 
 请先阅读 [列名、计算公式与证据边界](columns.md#指标的生物学含义与证据边界)。**Cosine logFC** 评价隐藏单靶 2,000 基因表达变化方向，**RMSE** 评价平均表达谱幅度误差，**MMD PCA / var_r / cov Fro / Top-50 W1** 评价预测单细胞群体的分布异质性与协方差结构，**same_r 与胜公共均值** 评价隐藏单靶相对同组其他靶点的独有特异性。任何单一指标改善都不能替代完整结论：例如 `MeanCorr` 将 MMD PCA 降低 93% 却几乎不改 Cosine，`N09` 在 `BMDC 3h` 上 Cosine 全胜 18/18 向却使胜公共均值由 16→7。所有指标必须与反例一同解读。
 
-[GSE211862 12方向](gse211862.md#ranking) · [历史9方向](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [方法与出处](sources.md) · [数据与复算](data/README.md) · [返回表首](#ranking)
+[GSE211862 12方向](gse211862.md#ranking) · [历史9方向](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [数据与复算](data/README.md) · [返回表首](#ranking)
