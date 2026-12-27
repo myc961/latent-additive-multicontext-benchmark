@@ -50,3 +50,5 @@ python verify.py
 5. 从逐组 CSV 重新计算 `ranking_summary.csv` 与 `screening_funnel.csv`，校验最大绝对误差 `< 1e-6`。
 
 [首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+
+- [HardPrior-Trainable groups](hardprior_groups.csv) · [summary](hardprior_summary.json) · [loss history](hardprior_train_history.csv)

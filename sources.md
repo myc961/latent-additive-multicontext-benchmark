@@ -2,7 +2,7 @@
 
 [GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [散点图索引](plots/README.md) · [损失曲线索引](byloss/plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
-本页收录本仓库全部 **11 篇正式验收/外部基线方法详情页**（含 5 项锚点对照）与 **27 项 v12 Batch 1–7 初筛漏斗候选**（其中 `M11e`、`N06`、`N09` 兼具门控与全量 144 组记录，其余 24 项各具独立初筛详情页，合计 **35 篇 `methods/*.md`**）。所有主干改动均保留 LatentAdditive 原版双编码器、潜向量逐维相加与原解码器结构；后处理、静态先验与外部基线均单独标注。
+本页收录本仓库全部 **11 篇正式验收/外部基线方法详情页**（含 5 项锚点对照）与 **27 项 v12 Batch 1–7 初筛漏斗候选**（其中 `M11e`、`N06`、`N09` 兼具门控与全量 144 组记录，其余 24 项各具独立初筛详情页，合计 **36 篇 `methods/*.md`**）。所有主干改动均保留 LatentAdditive 原版双编码器、潜向量逐维相加与原解码器结构；后处理、静态先验与外部基线均单独标注。
 
 ## 一、正式全量验收、2×2 消融、分布保真与外部基线（11 篇主方法页 + 5 项锚点对照）
 
@@ -17,6 +17,7 @@
 | [LA＋FMM](methods/LA-FMM.md) | v8 外部分布方法对照（6 背景） | ⑤ 分布后处理（单变量边际流匹配） | 0 主干新增参数（逐基因非参数/分位边际映射后处理） | 是（作为输出侧后处理对照） | [漏洞三 · 批内方差坍缩与条件残差流](diagnostics/within-batch-variance.md) | [散点图](methods/LA-FMM.md#figures) · [零训练诊断图](methods/LA-FMM.md#curves) |
 | [Linear-Ridge / DirectSub / Ctrl-Only](methods/Linear-Ridge.md) | v8 外部透明基线（6 背景） | 独立外部线性基线（非 LA 主干） | 独立线性模型（基因空间 `3 × 2,000 = 6,000` 闭式岭回归系数；不修改 LA 主干） | 独立模型直接推理 | [漏洞二 · 减法失效与零训练失败预警](diagnostics/target-specificity.md) | [散点图](methods/Linear-Ridge.md#figures) · [零训练诊断图](methods/Linear-Ridge.md#curves) |
 | [TrackA 无污染软否决 / 硬先验](methods/TrackA-SoftVeto.md) | v7 外部静态先验探索（双库 144 组 + 事故对照） | ② 潜空间锚定插值（冻结 Base，无重训） | 0（Clean 正式版基于冻结 Base 无新增可训练参数） | 是（推理期潜空间锚定插值） | [漏洞二 · 减法失效与零训练失败预警](diagnostics/target-specificity.md) | [散点图](methods/TrackA-SoftVeto.md#figures) · [零训练诊断图](methods/TrackA-SoftVeto.md#curves) |
+| [HardPrior-Trainable-Reconstruction](methods/HardPrior-Trainable-Reconstruction.md) | v13 可训练先验受控实验（8折×3种子，双库同折 CPU 评测） | ② 潜空间硬先验正则（训练可见条件） | 0 新模块，更新原版 Base 全参数 | 是（训练后参数与推理期先验插值） | [漏洞二 · 减法失效](diagnostics/target-specificity.md) | [散点图](methods/HardPrior-Trainable-Reconstruction.md#figures) · [训练/验证损失](methods/HardPrior-Trainable-Reconstruction.md#curves) |
 | [09 中心化 Sinkhorn](methods/09.md) | Phase 1 收官 4A（全量 144 组） | ⑥ 训练损失（批内中心化去偏 Sinkhorn 散度） | 0（仅训练损失改动，推理期零新增参数） | 否（仅训练损失生效，推理期网络结构同原版 Base） | [漏洞三 · 批内方差坍缩与条件残差流](diagnostics/within-batch-variance.md) | [散点图](methods/09.md#figures) · [双库 144 组损失曲线](methods/09.md#curves) |
 | [10 纯 Monge Gap*](methods/10.md) | Phase 1 收官 4B（全量 144 组 · 门控未通过） | ⑥ 训练损失（Monge Gap 传输正则） | 0（仅训练损失改动，推理期零新增参数） | 否（仅训练损失生效） | [漏洞三 · 批内方差坍缩与条件残差流](diagnostics/within-batch-variance.md) | [散点图](methods/10.md#figures) · [双库 144 组损失曲线](methods/10.md#curves) |
 | [Base＋MeanCorr](methods/Stage2-CondFlowRes.md#meancorr) | 零训练分布对照 | ⑤ 对照残差复用＋校均 | 0 | 是（后处理） | [漏洞三 · 方差坍缩](diagnostics/within-batch-variance.md) | 见宿主详情页 |

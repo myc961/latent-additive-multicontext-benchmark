@@ -392,3 +392,7 @@ FAIL（Batch 7 硬门控淘汰：GSE211862 显著弱于 N06，远逊于同批 N0
 ![Legacy N09a](method_N09a.png)
 ![Legacy Stage2 CondFlowRes](method_Stage2_CondFlowRes.png)
 ![Legacy TrackA SoftVeto](method_TrackA_SoftVeto.png)
+
+- [HardPrior-Trainable paired scatter](scatter_HardPrior_Trainable_Reconstruction.png)
+
+![HardPrior-Trainable paired scatter](scatter_HardPrior_Trainable_Reconstruction.png)

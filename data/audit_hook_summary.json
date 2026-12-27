@@ -1,0 +1,10 @@
+{
+  "mode": "official_cpu_scorer",
+  "forbidden_reads": 0,
+  "training_frozen": true,
+  "methods": [
+    "Base",
+    "Clean-HardPrior-ExtBio",
+    "HardPrior-Trainable-Reconstruction"
+  ]
+}

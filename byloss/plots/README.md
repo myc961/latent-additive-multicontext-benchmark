@@ -406,3 +406,7 @@ Clean 正式版为冻结原版 Base 检查点的纯 CPU 潜空间锚定插值（
 ![M03_Zo1_KernelHead 零训练真实诊断图](diag_M03.png)
 
 [首页（GSE90063 12方向）](../../README.md#ranking) · [GSE211862 12方向](../../gse211862.md#ranking) · [历史9方向](../../small9.md#ranking) · [六背景84方向](../../contexts6.md#contexts) · [初筛漏斗](../../screening.md) · [散点图索引](../../plots/README.md) · [损失曲线索引](README.md) · [方法与出处](../../sources.md) · [指标定义](../../columns.md) · [数据与复算](../../data/README.md)
+
+- [HardPrior-Trainable train/validation loss](hardprior_trainable_loss.png)
+
+![HardPrior-Trainable train validation loss](hardprior_trainable_loss.png)

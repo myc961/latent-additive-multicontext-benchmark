@@ -97,3 +97,7 @@
 请先阅读 [列名、计算公式与证据边界](columns.md#指标的生物学含义与证据边界)。**Cosine logFC** 评价隐藏单靶 2,000 基因表达变化方向，**RMSE** 评价平均表达谱幅度误差，**MMD PCA / var_r / cov Fro / Top-50 W1** 评价预测单细胞群体的分布异质性与协方差结构，**same_r 与胜公共均值** 评价隐藏单靶相对同组其他靶点的独有特异性。任何单一指标改善都不能替代完整结论：例如 `MeanCorr` 将 MMD PCA 降低 93% 却几乎不改 Cosine，`N09` 在 `BMDC 3h` 上 Cosine 全胜 18/18 向却使胜公共均值由 16→7。所有指标必须与反例一同解读。
 
 [GSE211862 12方向](gse211862.md#ranking) · [历史9方向](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [数据与复算](data/README.md) · [返回表首](#ranking)
+
+## v13 HardPrior-Trainable 受控实验
+
+[HardPrior-Trainable-Reconstruction 方法详情](methods/HardPrior-Trainable-Reconstruction.md) 单独报告 8 折×3 种子训练、同折 Base/Clean/Trainable CPU 配对结果、真实训练/验证损失曲线和配对散点图。原 [Clean-HardPrior 静态页面](methods/TrackA-SoftVeto.md#hard-prior) 与原结果图保持不变。

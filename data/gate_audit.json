@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "completed": 24,
+  "target_train_zero": true,
+  "target_val_zero": true,
+  "audit_denied_count": 0,
+  "debugpy_smoke": false,
+  "cuda_peak_allocated_bytes": 55221760,
+  "cuda_peak_lt_2gb": true,
+  "lock_released": true,
+  "test_pool_hidden_reads_forbidden": true
+}

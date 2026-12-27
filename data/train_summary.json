@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "completed": 24,
+  "total": 24,
+  "lambda_prior": 5.0,
+  "base_reused": true,
+  "full144_started": false,
+  "target_train_val_zero": true,
+  "visible_conditions_only": true
+}

@@ -82,7 +82,7 @@ def check_files_and_privacy():
                     m = SAFE_RE.search(txt)
                     assert not m, f"Privacy violation inside {rel}:{name}: {m.group(0)!r}"
         else:
-            assert p.suffix in (".md", ".csv", ".py"), f"Unexpected extension: {rel}"
+            assert p.suffix in (".md", ".csv", ".py", ".json"), f"Unexpected extension: {rel}"
             txt = p.read_text(encoding="utf-8")
             m = SAFE_RE.search(txt)
             assert not m, f"Privacy violation in {rel}: {m.group(0)!r}"
@@ -132,7 +132,7 @@ def check_markdown_links():
 
     # Hard assertions on all 35 method detail pages (5 mandatory sections each)
     method_pages = sorted((REPO / "methods").glob("*.md"))
-    assert len(method_pages) == 35, f"Expected 35 methods/*.md pages, got {len(method_pages)}"
+    assert len(method_pages) == 36, f"Expected 36 methods/*.md pages, got {len(method_pages)}"
     for mp in method_pages:
         rel = mp.relative_to(REPO).as_posix()
         txt = mp.read_text(encoding="utf-8")
@@ -190,13 +190,13 @@ def check_markdown_links():
     }
     assert legacy_names <= all_plots, f"Missing legacy plots: {legacy_names - all_plots}"
     current_plots = all_plots - legacy_names
-    assert len(current_plots) == 40, f"Expected 40 current PNGs in plots/, got {len(current_plots)}"
-    assert len(all_plots) == 51, f"Expected 51 PNGs including legacy plots, got {len(all_plots)}"
+    assert len(current_plots) == 41, f"Expected 40 current PNGs in plots/, got {len(current_plots)}"
+    assert len(all_plots) == 52, f"Expected 51 PNGs including legacy plots, got {len(all_plots)}"
     missing_plots = all_plots - set(img_counts["plots/README.md"])
     assert not missing_plots, f"PNGs not embedded in plots/README.md: {missing_plots}"
 
     all_byloss = {p.relative_to(REPO).as_posix() for p in sorted(BYLOSS_PLOTS.glob("*.png"))}
-    assert len(all_byloss) == 43, f"Expected 43 PNGs in byloss/plots/, got {len(all_byloss)}"
+    assert len(all_byloss) == 44, f"Expected 43 PNGs in byloss/plots/, got {len(all_byloss)}"
     missing_byloss = all_byloss - set(img_counts["byloss/plots/README.md"])
     assert not missing_byloss, f"PNGs not embedded in byloss/plots/README.md: {missing_byloss}"
 
