@@ -1,6 +1,6 @@
 # 列名、计算公式、生物学含义与证据边界
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [散点图索引](plots/README.md) · [损失曲线索引](byloss/plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
 本页统一定义本仓库全部评估指标、潜空间几何诊断与零训练预警统计量的计算公式及解释边界。
 
@@ -47,4 +47,4 @@
    - `R_BC`：衡量可见单靶 B 与 C 的共线相似度；经本轮 6 背景 84 方向严格检验，`R_BC` 在单一背景内部呈负相关（存在辛普森悖论），**不推荐作为风险指标**。
 6. **统计检验口径**：组级配对检验采用双侧 Wilcoxon 符号秩检验与 10,000 次符号置换检验；方向 C 采用固定 `seed=20261226`、固定 x 仅置换 y 的 10,000 次方向级置换检验与 Bootstrap 95% 置信区间。需特别注意：多个随机种子共享同一份生物样本，不是独立生物重复；方向之间亦共享部分靶点。
 
-[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+[GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [散点图索引](plots/README.md) · [损失曲线索引](byloss/plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)

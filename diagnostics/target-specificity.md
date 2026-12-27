@@ -1,6 +1,6 @@
 # 漏洞二 · 减法失效与方向 C 零训练失败预警
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
 
 **核心问题**：在单靶零测设定下，模型必须仅根据可见的 `Ctrl、B、C、AB、AC、BC、ABC` 推演隐藏单靶 `A`。当同组三个靶点高度共线或存在强上位交互时，即使整体 `Cosine logFC` 看起来较高，模型依然可能分不清隐藏的是哪个靶点（`same_r ≈ 0`、无法胜过三靶公共均值）。
 
@@ -41,4 +41,4 @@
 - **Track A 无污染软否决**：在冻结 Base 上引入静态 STRING v12 先验，`Clean-HardPrior-ExtBio` 把 GSE90063 的胜公共均值从 9/72 提高到 19/72、Cosine 提高 +0.014609，但在 GSE211862 上暴跌 **-0.066434**；启用软否决后（`Clean-SoftVeto-ExtBio`）把 GSE211862 伤害止损到 -0.002659，但 GSE90063 收益也同步收敛至 +0.004665 且胜公共均值回到 9/72。详见 [Track A 方法页](../methods/TrackA-SoftVeto.md)。
 - **外部线性基线**：`Linear-Ridge-Additive-MeanCorr` 在 GSE90063 的 `same_r`（`+0.0477`）高于原版 LA（`-0.0053`），但其全基因 Cosine（`0.6609`）落后原版 LA（`0.7135`）逾 5 个百分点，且胜公共均值仍为 `0/72`。详见 [Linear-Ridge 方法页](../methods/Linear-Ridge.md)。
 
-[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [结果图索引](../plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md)

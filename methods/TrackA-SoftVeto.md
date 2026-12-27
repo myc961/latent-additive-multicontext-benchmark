@@ -1,118 +1,163 @@
-# Track A - SoftVeto static latent anchor
+# Track A · 静态 STRING v12 先验无污染软否决与事故对照
 
-<!-- [结果图](#figures) -->
-[Home](../README.md#ranking) | [GSE211862 results](../gse211862.md#ranking) | [Result index](../plots/README.md) | [Sources](../sources.md) | [Metric definitions](../columns.md) | [Data and recomputation](../data/README.md) | [Figures](#figures)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [配对散点图](#figures) · [训练/验证曲线](#curves)
 
-> **Status.** Track A is a project-specific, inference-time module. It is not a published method with its own paper or independent publication year. The v7 project run is recorded in this repository as a controlled result. The real inspirations are the original LatentAdditive model in the **PerturBench** benchmark and the **STRING v12** protein-association resource.
+## 一、方法介绍（改动模块、机制、参数量与漏洞对应）
 
-## 1. Name and purpose
-
-**Track A - SoftVeto static latent anchor** tests whether a frozen LatentAdditive checkpoint can use a biological prior to choose a latent-space anchor for a hidden single perturbation. `ExtBio` uses a static STRING v12 prior. `CtrlCoExp` is the control prior made from the visible control co-expression table. `HardPrior` always applies the candidate prior. `SoftVeto` applies a visible-condition consistency check and can reject a mismatched static prior.
-
-The purpose is diagnostic. It asks whether an external prior can reduce hidden-target ambiguity without contaminating the hidden test answer. It does not claim to replace the LatentAdditive backbone or to provide a general published algorithm.
-
-## 2. Verifiable sources and year
-
-- **Backbone inspiration.** Wu et al., *PerturBench: Benchmarking Machine Learning Models for Cellular Perturbation Analysis* (NeurIPS 2025). The paper introduces the Latent Additive baseline, which encodes expression and perturbation inputs, adds their latent representations, and decodes the sum. See the [OpenReview paper](https://openreview.net/forum?id=1EJXtK3AWr) and [ML Anthology record](https://mlanthology.org/neurips/2025/wu2025neurips-perturbench/).
-- **Prior source.** Szklarczyk et al., *The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest*, **Nucleic Acids Research 51(D1), 638-646 (2023)**, DOI [10.1093/nar/gkac1000](https://doi.org/10.1093/nar/gkac1000). This is the citation for STRING v12 used by the `ExtBio` prior. The [STRING reference page](https://string-db.org/cgi/access) also requests this citation.
-- **Track A itself.** No independent Track A paper, DOI, or external publication year is claimed. Its implementation is a project adaptation documented by the archived method description and `data/track_a_groups.csv`.
-
-## 3. Function
-
-For each zero-shot hidden-target direction, the visible conditions are used to construct the normal LatentAdditive perturbation representation. A static prior supplies a candidate latent anchor for the hidden target. The SoftVeto decision is based only on visible-condition consistency. A mismatched prior is vetoed, preserving the frozen Base route for that case. `HardPrior` is the corresponding no-veto comparison. The hidden test target is never used to build the prior or to choose the gate.
-
-## 4. Attachment to the original LatentAdditive add branch
-
-The repository's source table and method index identify the attachment as **position 2, latent-space anchoring**, before the original position-3 latent addition. The original two encoders, elementwise latent addition, and original decoder remain the prediction path. In the notation used by this project, the unchanged backbone is `z_expr = f_expr(Ctrl)`, `z_pert = f_pert(condition)`, `z_add = z_expr + z_pert`, and `y_hat = g_dec(z_add)`. Track A acts on the perturbation-side latent anchor before `z_add`; it does not add a second decoder or fuse an external prediction.
-
-| Component | Track A contract recorded in this repository |
+| 项目 | 详细说明 |
 |---|---|
-| Inputs | Visible `Ctrl`, `B`, `C`, `AB`, `AC`, `BC`, and `ABC` conditions for the zero-shot task, plus either the static `ExtBio` STRING v12 prior or the `CtrlCoExp` control prior. |
-| Insertion point | Position 2 -> 3. The prior is used to form or select a hidden-target latent anchor before the original latent vectors are added. |
-| Original backbone | The two LatentAdditive encoders, latent elementwise addition, and original decoder are retained. The final prediction is produced by the original decoder. |
-| Frozen/trainable parts | The clean Track A experiments reuse a frozen Base checkpoint. No Track A trainable parameter or optimizer update is reported. |
-| Loss | No Track A training loss is reported because the clean experiment performs no retraining. The legacy Full432 comparison is explicitly a separate `alpha=0` forward/backward mismatch accident. |
-| Gate | `HardPrior` always accepts the candidate anchor. `SoftVeto` uses a visible-condition consistency gate to veto a mismatched static prior and retain the Base route. |
-| Test isolation | The prior and gate are constructed without the hidden test target. The archive contains aggregate evaluation rows, not hidden-target construction files. |
+| **方法标识 / 类别** | `Clean-SoftVeto-ExtBio:clean_latent_anchor` · v7 外部静态先验探索（双库 144 组 + 事故对照） |
+| **改动模块位置** | ② 潜空间锚定插值（冻结 Base，无重训） |
+| **原版主干保留情况** | Clean 正式版完全冻结原版 Base 检查点参数，在潜空间对隐藏单靶编码执行静态先验锚定插值，最终仍由原版解码器产生预测（单独归类为外部静态先验，不混作无外部知识主干增益）。 |
+| **新增参数量** | 0（Clean 正式版基于冻结 Base 无新增可训练参数） |
+| **推理期是否生效** | 是（推理期潜空间锚定插值） |
+| **对应原版 LA 实锤漏洞** | [漏洞二 · 减法失效与零训练失败预警](../diagnostics/target-specificity.md) |
+| **文献 / 设计出处** | 生物网络先验引导思路（STRING v12 蛋白互作图）＋ 本项目提出的可见一致性软否决门控（SoftVeto）。 |
 
-**Reproducibility boundary.** The public archive does not contain the Track A forward-pass source, the scalar interpolation coefficient, the SoftVeto threshold, or per-direction gate decisions. Therefore this page records the exact verified insertion point, inputs, frozen status, and gate role without inventing an unarchived equation or threshold. The two audit figures below make the missing loss and sample-level prediction evidence explicit.
+### 精确数学与结构机制
+
+基于冻结静态 STRING v12 蛋白互作图（`ExtBio`）或训练集对照共表达网络（`CtrlCoExp`，严格禁止使用测试集构造先验），为隐藏单靶构造邻域加权潜向量先验 `z_prior(A)`：
+- **`Clean-HardPrior-ExtBio`（`#hard-prior`）**：直接将隐藏靶点潜向量向 `z_prior(A)` 硬插值；
+- **`Clean-SoftVeto-ExtBio`（`#soft-veto`）**：利用可见单靶与组合一致性门控（SoftVeto）自动衰减或否决与可见表达规律矛盾的静态先验；
+- **`Legacy Full432`（`#legacy-accident`）**：早期重训版存在 `alpha=0` 前后向梯度失配事故，单列存档披露，绝不混入正式有效结果。
+
+## 二、完整实测结果表
+
+<a id="soft-veto"></a>
+
+### 1. Clean-SoftVeto-ExtBio（无污染软否决，正式有效结果）
+
+| 评估范围 | 方向×种子（组数） | Cosine ↑ | ΔCos vs Base | 组胜率 | 方向胜率 | Wilcoxon p (Cos) | RMSE ↓ | ΔRMSE | MMD PCA ↓ | same_r ↑ | 胜公共均值 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GSE90063（P2–P4 9向） | 9向 (54组) | 0.721184 | +0.003434 | 51/54 | 9/9 | 4.68e-10 | 0.096358 | -0.000794 | 5.734713 | -0.022589 | 9/54 |
+| GSE90063（全部 12向） | 12向 (72组) | 0.718164 | +0.004665 | 69/72 | 12/12 | 3.67e-13 | 0.097059 | -0.001153 | 5.741207 | -0.005937 | 9/72 |
+| GSE211862（全部 12向） | 12向 (72组) | 0.666249 | -0.002658 | 14/72 | 1/12 | 4.93e-06 | 0.116810 | +0.003301 | 6.610131 | 0.877784 | 72/72 |
+
+<a id="hard-prior"></a>
+
+### 2. Clean-HardPrior-ExtBio（无污染硬先验，双库反向对照）
+
+| 评估范围 | 方向×种子（组数） | Cosine ↑ | ΔCos vs Base | 组胜率 | 方向胜率 | Wilcoxon p (Cos) | RMSE ↓ | ΔRMSE | MMD PCA ↓ | same_r ↑ | 胜公共均值 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GSE90063（P2–P4 9向） | 9向 (54组) | 0.728924 | +0.011173 | 42/54 | 8/9 | 6.56e-08 | 0.094397 | -0.002755 | 5.706045 | -0.014295 | 17/54 |
+| GSE90063（全部 12向） | 12向 (72组) | 0.728108 | +0.014609 | 60/72 | 11/12 | 2.16e-11 | 0.094441 | -0.003772 | 5.705197 | -0.000907 | 19/72 |
+| GSE211862（全部 12向） | 12向 (72组) | 0.602474 | -0.066434 | 5/72 | 1/12 | 8.37e-13 | 0.168532 | +0.055023 | 7.391993 | 0.807815 | 72/72 |
+
+### 3. Clean-SoftVeto-CtrlCoExp（对照组共表达无污染先验）
+
+| 评估范围 | 方向×种子（组数） | Cosine ↑ | ΔCos vs Base | 组胜率 | 方向胜率 | Wilcoxon p (Cos) | RMSE ↓ | ΔRMSE | MMD PCA ↓ | same_r ↑ | 胜公共均值 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GSE90063（P2–P4 9向） | 9向 (54组) | 0.719522 | +0.001771 | 45/54 | 8/9 | 1.79e-08 | 0.096745 | -0.000407 | 5.738958 | -0.021958 | 9/54 |
+| GSE90063（全部 12向） | 12向 (72组) | 0.716234 | +0.002735 | 63/72 | 11/12 | 9.57e-12 | 0.097533 | -0.000679 | 5.746500 | -0.005345 | 9/72 |
+| GSE211862（全部 12向） | 12向 (72组) | 0.668908 | +0.000000 | 0/72 | 0/12 | — | 0.113509 | +0.000000 | 6.560399 | 0.880386 | 72/72 |
+
+<a id="legacy-accident"></a>
+
+### 4. 早期事故对照（Legacy Full432：`alpha=0` 训练前后向失配，单列存档）
+
+| 评估范围 | 方向×种子（组数） | Cosine ↑ | ΔCos vs Base | 组胜率 | 方向胜率 | Wilcoxon p (Cos) | RMSE ↓ | ΔRMSE | MMD PCA ↓ | same_r ↑ | 胜公共均值 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GSE90063（P2–P4 9向） | 9向 (54组) | 0.702523 | -0.015228 | 11/54 | 3/9 | 6.83e-06 | 0.099219 | +0.002067 | 5.707705 | -0.032025 | 45/54 |
+| GSE90063（全部 12向） | 12向 (72组) | 0.706012 | -0.007487 | 25/72 | 5/12 | 0.0151 | 0.098255 | +0.000042 | 5.700724 | -0.016758 | 60/72 |
+| GSE211862（全部 12向） | 12向 (72组) | 0.495116 | -0.173792 | 4/72 | 1/12 | 4.52e-13 | 0.216852 | +0.103343 | 8.078789 | 0.601711 | 23/72 |
+
+### 5. 主两库逐方向明细（`Clean-SoftVeto-ExtBio`）
+
+#### GSE90063
+
+| 方向（fold） | Cosine ↑ | ΔCosine | RMSE ↓ | ΔRMSE | MMD PCA ↓ | 上涨种子 | same_r ↑ | 胜公共均值 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `panel1__GSE90063_Nfkb1` | 0.768003 | +0.004195 | 0.085378 | -0.001228 | 5.563936 | 6/6 | 0.258734 | 0/6 |
+| `panel1__GSE90063_Stat1` | 0.731191 | +0.009817 | 0.091271 | -0.002484 | 5.640632 | 6/6 | 0.006075 | 0/6 |
+| `panel1__GSE90063_Stat3` | 0.628116 | +0.011066 | 0.120837 | -0.002979 | 6.077497 | 6/6 | -0.132749 | 0/6 |
+| `panel2__GSE90063_Nfkb1` | 0.781765 | +0.000156 | 0.082487 | -0.000209 | 5.522660 | 3/6 | 0.172887 | 6/6 |
+| `panel2__GSE90063_Rel` | 0.687575 | +0.004925 | 0.105880 | -0.001105 | 5.794731 | 6/6 | -0.223544 | 0/6 |
+| `panel2__GSE90063_Stat1` | 0.750847 | +0.008617 | 0.086264 | -0.001961 | 5.565749 | 6/6 | -0.190375 | 0/6 |
+| `panel3__GSE90063_Nfkb1` | 0.777282 | +0.001244 | 0.083122 | -0.000384 | 5.538322 | 6/6 | 0.091290 | 0/6 |
+| `panel3__GSE90063_Spi1` | 0.634009 | +0.007686 | 0.119435 | -0.001557 | 6.198607 | 6/6 | 0.023017 | 0/6 |
+| `panel3__GSE90063_Stat1` | 0.754005 | +0.003134 | 0.085652 | -0.000707 | 5.558863 | 6/6 | -0.131135 | 0/6 |
+| `panel4__GSE90063_Maff` | 0.574237 | +0.001706 | 0.136824 | -0.000433 | 6.373307 | 6/6 | -0.145629 | 0/6 |
+| `panel4__GSE90063_Nfkb1` | 0.775429 | +0.000941 | 0.083040 | -0.000297 | 5.522989 | 6/6 | 0.229983 | 3/6 |
+| `panel4__GSE90063_Stat1` | 0.755510 | +0.002494 | 0.084519 | -0.000493 | 5.537187 | 6/6 | -0.029797 | 0/6 |
+
+#### GSE211862
+
+| 方向（fold） | Cosine ↑ | ΔCosine | RMSE ↓ | ΔRMSE | MMD PCA ↓ | 上涨种子 | same_r ↑ | 胜公共均值 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `panel1__GSE211862_Ascl1` | 0.911279 | -0.001689 | 0.104198 | +0.003846 | 6.791136 | 0/6 | 0.857692 | 6/6 |
+| `panel1__GSE211862_Myod1` | 0.945259 | -0.002518 | 0.134942 | +0.008778 | 7.542432 | 0/6 | 0.933135 | 6/6 |
+| `panel1__GSE211862_Pou5f1` | -0.058133 | -0.000416 | 0.113641 | +0.005717 | 6.131921 | 3/6 | 0.926510 | 6/6 |
+| `panel2__GSE211862_Ascl1` | 0.929647 | -0.000474 | 0.093061 | +0.003592 | 6.677945 | 1/6 | 0.926545 | 6/6 |
+| `panel2__GSE211862_Hnf1a` | 0.828371 | -0.003270 | 0.103112 | +0.004723 | 5.922326 | 1/6 | 0.847332 | 6/6 |
+| `panel2__GSE211862_Pou5f1` | 0.221674 | -0.018494 | 0.090161 | +0.000581 | 5.996901 | 1/6 | 0.770485 | 6/6 |
+| `panel3__GSE211862_Hnf1a` | 0.810840 | -0.003121 | 0.093655 | +0.003098 | 5.689721 | 2/6 | 0.880916 | 6/6 |
+| `panel3__GSE211862_Myod1` | 0.964054 | -0.000932 | 0.106747 | +0.004625 | 7.186148 | 1/6 | 0.959426 | 6/6 |
+| `panel3__GSE211862_Pou5f1` | 0.330559 | +0.005715 | 0.086930 | -0.000611 | 5.723211 | 5/6 | 0.874798 | 6/6 |
+| `panel4__GSE211862_Ascl1` | 0.851710 | -0.002206 | 0.131156 | +0.002782 | 7.047254 | 0/6 | 0.817044 | 6/6 |
+| `panel4__GSE211862_Hnf1a` | 0.355363 | -0.003309 | 0.161772 | -0.000947 | 6.614402 | 0/6 | 0.862118 | 6/6 |
+| `panel4__GSE211862_Myod1` | 0.904365 | -0.001186 | 0.182346 | +0.003432 | 7.998171 | 0/6 | 0.877402 | 6/6 |
+
+### 6. 主两库逐种子汇总（`Clean-SoftVeto-ExtBio`）
+
+| 数据集 | 随机种子 | Cosine ↑ | ΔCos vs Base | RMSE ↓ | ΔRMSE | 胜出方向 | 胜公共均值 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GSE90063 | 42 | 0.713790 | +0.006632 | 0.097911 | -0.001580 | 11/12 | 1/12 |
+| GSE90063 | 314 | 0.717400 | +0.004372 | 0.097563 | -0.001134 | 11/12 | 1/12 |
+| GSE90063 | 2718 | 0.715824 | +0.004971 | 0.097466 | -0.001223 | 12/12 | 1/12 |
+| GSE90063 | 37769 | 0.720551 | +0.004379 | 0.096522 | -0.001090 | 12/12 | 2/12 |
+| GSE90063 | 44345 | 0.721658 | +0.003913 | 0.096318 | -0.000971 | 11/12 | 2/12 |
+| GSE90063 | 51735 | 0.719761 | +0.003723 | 0.096573 | -0.000921 | 12/12 | 2/12 |
+| GSE211862 | 42 | 0.658664 | -0.003918 | 0.113848 | +0.002840 | 2/12 | 12/12 |
+| GSE211862 | 314 | 0.676377 | -0.002114 | 0.115117 | +0.003069 | 2/12 | 12/12 |
+| GSE211862 | 2718 | 0.653170 | -0.004163 | 0.119615 | +0.002709 | 2/12 | 12/12 |
+| GSE211862 | 37769 | 0.667609 | -0.005138 | 0.117721 | +0.005296 | 1/12 | 12/12 |
+| GSE211862 | 44345 | 0.673334 | +0.002129 | 0.118978 | +0.003282 | 5/12 | 12/12 |
+| GSE211862 | 51735 | 0.668340 | -0.002746 | 0.115583 | +0.002613 | 2/12 | 12/12 |
+
+## 三、反例与审计状态
+
+### 1. 最差方向与最差单组反例
+
+- **最差方向反例**：软否决：`panel2__GSE211862_Pou5f1`（GSE211862，均值 Cosine = `0.221674`，ΔCos = `-0.018494`，ΔRMSE = `+0.000581`）；硬先验：`panel3__GSE211862_Pou5f1`（GSE211862，均值 Cosine = `0.149220`，ΔCos = `-0.175624`，ΔRMSE = `+0.009541`）
+- **最差单组（fold × seed）反例**：软否决：`panel2__GSE211862_Pou5f1` × `seed=37769`（GSE211862，Cosine = `0.183536`，ΔCos = `-0.038485`，ΔRMSE = `+0.000627`）；硬先验：`panel3__GSE211862_Pou5f1` × `seed=42`（GSE211862，Cosine = `0.131097`，ΔCos = `-0.223282`，ΔRMSE = `+0.011240`）
+
+### 2. 退化 / 局限归因
+
+1) **严重双库反向**：`Clean-HardPrior-ExtBio` 在同免疫轴高度共线的 `GSE90063` 上达 +0.014609（胜公共均值 9→19/72），但在跨谱系分化转录因子 `GSE211862` 上严重失配暴跌 **`-0.066434`**（RMSE 恶化 +0.0550）；
+2) `Clean-SoftVeto-ExtBio` 成功将 GSE211862 负迁移止损至 `-0.002658`，但同步把 GSE90063 收益收窄至 `+0.004665`，未能实现双库双正；
+3) 早期 `Legacy Full432` 因 `alpha=0` 训练失配导致 GSE211862 暴跌 -0.1499 ~ -0.1738，已单列标定为实现事故对照。
+
+### 3. 工程与学术诚信审计台账
+
+| 审计项 | 实测落盘记录 |
+|---|---|
+| `audit_denied_count`（隐藏集禁用读取） | 0（AuditFix_CPU 无污染先验构建） |
+| `switch=0` 输出最大绝对差 | 0.0（关闭先验插值恢复冻结 Base） |
+| `switch=0` 权重最大绝对差 | 0.0（Clean 版主干权重完全冻结） |
+| `vc / vb` 校验与门控断言 | PASS（no_test_used_for_prior=True） |
+| CUDA 显存峰值（< 2 GB 红线） | 0 MB（Clean 版纯 CPU 潜空间锚定） |
+| GPU 串行锁探针 (`errno=13`) | N/A（Clean 版 CPU） |
+| 分库预处理与评分口径 | v7 Track A AuditFix_CPU 主两库 24 方向 × 6 种子 = 144 组，静态 STRING v12 + `code==0` 训练集对照，0 禁用读取。 |
+| 附加审计说明 | 同期单列披露早期 Legacy Full432 alpha=0 前后向训练失配事故 |
+| **最终裁定** | **SPLIT_DUAL_BENCHMARK（静态先验双库反向；软否决可止损但无法双库双正）** |
 
 <a id="figures"></a>
 
-## 5. Figures
+## 四、配对散点图
 
-### Result figure
+[放大图](../plots/scatter_TrackA_SoftVeto.png)
 
-[Open the result PNG](../plots/method_TrackA_SoftVeto.png)
+![TrackA 无污染软否决 / 硬先验 相对基线逐组配对散点图](../plots/scatter_TrackA_SoftVeto.png)
 
-![Track A result comparison across the two main datasets](../plots/method_TrackA_SoftVeto.png)
+<a id="curves"></a>
 
-This existing project figure shows the clean hard-prior, clean SoftVeto, and legacy accident comparisons. It is generated from the archived Track A result table and is unchanged by this documentation update.
+## 五、训练 / 验证损失曲线说明与真实诊断图
 
-### Training and validation loss figure
+> [!NOTE]
+> **纯 CPU 零训练 / 冻结主干方法无 epoch 训练/验证损失曲线**：Clean 正式版为冻结原版 Base 检查点的纯 CPU 潜空间锚定插值（无重训 epoch 损失曲线），改附 Clean 软否决/硬先验 vs Legacy 事故逐方向 ΔCosine 真实诊断图。（严禁伪造训练曲线）。
 
-[Open the loss audit figure](../plots/track_a_training_validation_loss_audit.png)
+[放大图](../byloss/plots/diag_TrackA_SoftVeto.png)
 
-![Track A training and validation loss audit](../plots/track_a_training_validation_loss_audit.png)
+![TrackA 无污染软否决 / 硬先验 真实落盘指标诊断图](../byloss/plots/diag_TrackA_SoftVeto.png)
 
-Track A has no training or validation-loss series in the archive because the clean route is a frozen-checkpoint inference experiment. The figure is an evidence-boundary audit, not a reconstructed curve.
-
-### Prediction-vs-target scatter figure
-
-[Open the scatter audit figure](../plots/track_a_prediction_target_scatter_audit.png)
-
-![Track A prediction-vs-target scatter audit](../plots/track_a_prediction_target_scatter_audit.png)
-
-`data/track_a_groups.csv` contains aggregate metrics only. It has no sample-level `y_true`/`y_pred` arrays or per-cell prediction table, so a valid scatter cannot be generated without fabricating points. The empty audit panel records that limitation.
-
-## 6. Detailed clean-result table
-
-Each row below is an aggregate of the linked source CSV. `n groups` is the number of direction x seed records, not a count of cells. The archived protocol has 12 directions, six seeds (`42`, `314`, `2718`, `37769`, `44345`, `51735`), and 72 paired records per dataset and method. The source table has no cell-count field.
-
-### GSE90063
-
-Source for every row: [`data/track_a_groups.csv`](../data/track_a_groups.csv). Baseline is `Base:clean_latent_anchor` from the same dataset and rows.
-
-| Dataset | Fold/seed coverage | Method | n groups | Cosine logFC | Delta Cos vs Base | MMD PCA | RMSE | same_r | win public mean |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| GSE90063 | 12 folds x 6 seeds | Base | 72 | 0.713499 | 0.000000 | 5.754621 | 0.098212 | -0.005253 | 9/72 |
-| GSE90063 | 12 folds x 6 seeds | Clean-HardPrior-ExtBio | 72 | 0.728108 | +0.014609 | 5.705197 | 0.094441 | -0.000907 | 19/72 |
-| GSE90063 | 12 folds x 6 seeds | Clean-SoftVeto-ExtBio | 72 | 0.718164 | +0.004665 | 5.741207 | 0.097059 | -0.005937 | 9/72 |
-| GSE90063 | 12 folds x 6 seeds | Clean-SoftVeto-ExtBio+MeanCorr | 72 | 0.718164 | +0.004665 | 0.396119 | 0.097059 | -0.005937 | 9/72 |
-| GSE90063 | 12 folds x 6 seeds | Clean-SoftVeto-CtrlCoExp | 72 | 0.716234 | +0.002735 | 5.746500 | 0.097533 | -0.005345 | 9/72 |
-
-### GSE211862
-
-Source for every row: [`data/track_a_groups.csv`](../data/track_a_groups.csv). Baseline is `Base:clean_latent_anchor` from the same dataset and rows.
-
-| Dataset | Fold/seed coverage | Method | n groups | Cosine logFC | Delta Cos vs Base | MMD PCA | RMSE | same_r | win public mean |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| GSE211862 | 12 folds x 6 seeds | Base | 72 | 0.668908 | 0.000000 | 6.560399 | 0.113509 | 0.880386 | 72/72 |
-| GSE211862 | 12 folds x 6 seeds | Clean-HardPrior-ExtBio | 72 | 0.602474 | -0.066434 | 7.391993 | 0.168532 | 0.807815 | 72/72 |
-| GSE211862 | 12 folds x 6 seeds | Clean-SoftVeto-ExtBio | 72 | 0.666249 | -0.002658 | 6.610131 | 0.116810 | 0.877784 | 72/72 |
-| GSE211862 | 12 folds x 6 seeds | Clean-SoftVeto-ExtBio+MeanCorr | 72 | 0.666291 | -0.002616 | 0.542885 | 0.116810 | 0.877784 | 72/72 |
-| GSE211862 | 12 folds x 6 seeds | Clean-SoftVeto-CtrlCoExp | 72 | 0.668908 | 0.000000 | 6.560399 | 0.113509 | 0.880386 | 72/72 |
-
-**Correction.** The `Clean-HardPrior-ExtBio` GSE211862 Cosine value is **0.602474**. The minus sign belongs only to its Delta Cos vs Base (`-0.066434`).
-
-### Legacy accident comparison
-
-Legacy rows are retained as a separate engineering accident comparison. They use the `legacy_Full432_alpha0_training_mismatch` suffix in the same [`track_a_groups.csv`](../data/track_a_groups.csv) and are not evidence for the clean module.
-
-| Dataset | Method | n groups | Cosine logFC | Delta Cos vs legacy Base | RMSE | same_r | win public mean |
-|---|---|---:|---:|---:|---:|---:|---:|
-| GSE90063 | Legacy-HardPrior-ExtBio | 72 | 0.705526 | -0.007973 | 0.098365 | -0.017025 | 51/72 |
-| GSE90063 | Legacy-SoftVeto-ExtBio | 72 | 0.706012 | -0.007487 | 0.098255 | -0.016758 | 60/72 |
-| GSE90063 | Legacy-SoftVeto-CtrlCoExp | 72 | 0.697568 | -0.015931 | 0.100262 | 0.001976 | 58/72 |
-| GSE211862 | Legacy-HardPrior-ExtBio | 72 | 0.519019 | -0.149888 | 0.210011 | 0.637798 | 27/72 |
-| GSE211862 | Legacy-SoftVeto-ExtBio | 72 | 0.495116 | -0.173792 | 0.216852 | 0.601711 | 23/72 |
-| GSE211862 | Legacy-SoftVeto-CtrlCoExp | 72 | 0.599785 | -0.069122 | 0.161867 | 0.804471 | 25/72 |
-
-## 7. Interpretation and evidence limits
-
-- The static hard prior improves GSE90063 Cosine by `+0.014609` but degrades GSE211862 by `-0.066434`.
-- SoftVeto limits the GSE211862 damage to about `-0.002658` while retaining a smaller GSE90063 gain of `+0.004665`.
-- The clean results support a gate-and-fallback engineering diagnosis. They do not establish a cross-dataset universal prior, a biological causal mechanism, or a published new method.
-- Aggregate scores cannot establish training convergence, loss stability, or sample-level calibration. Those records are absent from the archive and are shown as missing evidence above.
-
-[Home](../README.md#ranking) | [Result index](../plots/README.md) | [Sources](../sources.md) | [Data dictionary](../data/README.md)
+[首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [配对散点图](#figures) · [训练/验证曲线](#curves)

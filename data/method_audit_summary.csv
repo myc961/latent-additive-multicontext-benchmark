@@ -1,0 +1,36 @@
+method_id,audit_denied_count,switch0_output_diff,switch0_weight_diff,vc_vb_assert,cuda_peak_mb,lock_probe_errno13,extra_audit_note
+Base,0（全流程）,0.0（基线本体）,0.0（基线本体）,PASS（官方 fit.py + Stage 7 180/180 校验）,91.83 MB (Stage 7 峰值 < 2 GB),True,各子线 Base 与封存基线最大复算差 < 2e-6
+N09,0（Batch7 + Stage5/6 + Stage7）,0.0e+00（Stage5 & Stage7 switch=0 均 0.0）,0.0e+00（Stage5 & Stage7 switch=0 均 0.0）,PASS (144/144)（Stage5）；Batch7 24/24 PASS,Stage5 85.09 MB (< 2 GB)；Stage7 91.83 MB (< 2 GB),True,enabled_nonzero 检验通过（Stage7 enabled_max_abs_diff = 0.70–0.74）
+N09a,0,0.0e+00,0.0e+00,PASS (144/144),82.70 MB (< 2 GB),True,Stage 6 2×2 消融 144/144 组全量完备
+N06,0（Batch6 + Stage4/6）,0.0e+00,0.0e+00,PASS (144/144)（Stage4）；Batch6 24/24 PASS,80.24 MB (< 2 GB),True,Batch6 首个硬门控过线；Stage4 全量 144 组复核完备
+M11e,0（Batch4v2 + Stage3）,0.0e+00,0.0e+00,PASS (144/144),74.32 MB (< 2 GB),True,工程审计全通过，但 Stage 3 全量 144 组性能证伪（FAIL_GATE）
+Stage2-CondFlowRes,0（TrackB Full144）；v8 Stage1=0 / Stage3=0,0.0（冻结主干均值严格不变，ΔCos=0.000000）,0.0（主干权重完全冻结）,PASS（冻结训练 PCA=32，绝不测试集重拟合）,"< 2 GB（轻量流网络 16,544 参数，单组耗时 ~3.6 s）",True（Full144 receipt gpu_lock_probe_errno13=True）,v8 Stage 3 180/180 组官方 metric_ctx 冻结复评通过
+LA-FMM,v8 Stage1=0 / Stage3=0,N/A（外部对照 / 后处理）,0.0（不修改原版 LA 权重）,PASS（external_training_assets_only_visible=True）,0 MB（纯 CPU 运算）,N/A（CPU 评测）,external_test_assets_read_only_after_fit=True；0 隐藏集泄露
+Linear-Ridge,v8 Stage1=0 / Stage3=0,N/A（外部对照 / 后处理）,0.0（不修改原版 LA 权重）,PASS（external_training_assets_only_visible=True）,0 MB（纯 CPU 运算）,N/A（CPU 评测）,external_test_assets_read_only_after_fit=True；0 隐藏集泄露
+TrackA-SoftVeto,0（AuditFix_CPU 无污染先验构建）,0.0（关闭先验插值恢复冻结 Base）,0.0（Clean 版主干权重完全冻结）,PASS（no_test_used_for_prior=True）,0 MB（Clean 版纯 CPU 潜空间锚定）,N/A（Clean 版 CPU）,同期单列披露早期 Legacy Full432 alpha=0 前后向训练失配事故
+09,0（Phase 1 Batch 4A 全量封存）,0.0（λ_ot=0 退化为原版 MSE）,0.0（无新增模型参数）,PASS（144/144 组全量完备，0 非有限值）,< 2 GB（原版架构 + 批内 Sinkhorn）,PASS（Phase 1 门控审计通过）,工程验收通过，但两库批内方差比仍为 4.17e-7 / 5.12e-8（0/72 达标）
+10,0（Phase 1 Batch 4B 全量封存）,0.0（λ_mg=0 退化为原版 MSE）,0.0（无新增模型参数）,FAIL_GATE（固定 16 步 144/144 组边缘误差 > 0.001，最大 0.348725）,< 2 GB（原版架构 + 16 步 Monge Gap）,PASS（串行封存，但数值边缘门控未过）,"GSE211862 1/72 组出现无效 logFC 及 46,874 处负表达条目，已原样保留并单列有效 71/72 口径"
+M01,0,0.0e+00,0.0（冻结 Base 无权重改动）,PASS（仅用可见 train/val 拟合，评分后读取真值）,0 MB（纯 CPU 零训练）,N/A（纯 CPU）,fit_phase_hidden_reads=0
+M02,0,0.0e+00,0.0（冻结 Base 无权重改动）,PASS（仅用可见 train/val 拟合，评分后读取真值）,0 MB（纯 CPU 零训练）,N/A（纯 CPU）,GenePT 9/10 覆盖（Stat3 缺失未人工填补）
+M03,0,0.0e+00,0.0（冻结 Base 无权重改动）,PASS（仅用可见 train/val 拟合，评分后读取真值）,0 MB（纯 CPU 零训练）,N/A（纯 CPU）,fit_phase_hidden_reads=0
+M04,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（v2 完全收敛版；v1 3-epoch 欠拟合已整批废弃）,205.78 MB (< 2 GB),True,"debugpy_smoke=True；aux_grad_ratio 受控于 [0.05, 0.20]"
+M05,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（v2 完全收敛版；v1 3-epoch 欠拟合已整批废弃）,205.78 MB (< 2 GB),True,"debugpy_smoke=True；aux_grad_ratio 受控于 [0.05, 0.20]"
+M06,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（v2 完全收敛版；v1 3-epoch 欠拟合已整批废弃）,205.78 MB (< 2 GB),True,"debugpy_smoke=True；aux_grad_ratio 受控于 [0.05, 0.20]"
+M07,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（v2 完全收敛版；v1 3-epoch 欠拟合已整批废弃）,205.78 MB (< 2 GB),True,"debugpy_smoke=True；aux_grad_ratio 受控于 [0.05, 0.20]"
+M08,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（4 折×2 种子同口径收敛）,246.57 MB (< 2 GB),True,debugpy_smoke=True
+M09,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（4 折×2 种子同口径收敛）,246.57 MB (< 2 GB),True,debugpy_smoke=True
+M10,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（4 折×2 种子同口径收敛）,246.57 MB (< 2 GB),True,OT 平均代价降幅=6.85%
+M11,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（4 折×2 种子同口径收敛）,246.57 MB (< 2 GB),True,"Muon 2D 参数量=623,232"
+M12,0（训练拒读=0）,0.0e+00,0.0e+00,PASS（4 折×2 种子同口径收敛）,246.57 MB (< 2 GB),True,debugpy_smoke=True
+M11a,0（训练拒读=0）,0.0e+00,0.0e+00,"PASS（Batch 4 v2 官方调度 max_epochs=500, patience=50）",135.53 MB (< 2 GB),True,Base_Official 在 GSE90063 较 Base_Sealed 偏低 -0.0181，已如实并列参照
+M11c,0（训练拒读=0）,0.0e+00,0.0e+00,"PASS（Batch 4 v2 官方调度 max_epochs=500, patience=50）",135.53 MB (< 2 GB),True,Base_Official 在 GSE90063 较 Base_Sealed 偏低 -0.0181，已如实并列参照
+N01,0,0.0e+00,0.0e+00,PASS (24/24),80.27 MB (< 2 GB),True,Batch 5 v2 硬门控 8 折×3 对齐种子直连 Base_Sealed
+N02,0,0.0e+00,0.0e+00,PASS (24/24),86.57 MB (< 2 GB),True,Batch 5 v2 硬门控 8 折×3 对齐种子直连 Base_Sealed
+N03,0,0.0e+00,0.0e+00,PASS (24/24),82.64 MB (< 2 GB),True,Batch 5 v2 硬门控 8 折×3 对齐种子直连 Base_Sealed
+N04,0,0.0e+00,0.0e+00,PASS (24/24),79.12 MB (< 2 GB),True,Batch 5 v2 硬门控 8 折×3 对齐种子直连 Base_Sealed
+N05,0,0.0e+00,0.0e+00,PASS (24/24),77.84 MB (< 2 GB),True,"Batch 6 硬门控官方 fit.py 满预算（500 epochs, patience=50）"
+N07,0,0.0e+00,0.0e+00,PASS (24/24),77.84 MB (< 2 GB),True,"Batch 6 硬门控官方 fit.py 满预算（500 epochs, patience=50）"
+N08,0,0.0e+00,0.0e+00,PASS (24/24),77.84 MB (< 2 GB),True,"Batch 6 硬门控官方 fit.py 满预算（500 epochs, patience=50）"
+N10,0,0.0e+00,0.0e+00,PASS (24/24),85.09 MB (< 2 GB),True,实现事故 INCIDENT_ZERO_GRAD_BUG：opt=None 分支漏调 zero_grad，梯度跨步累加，结果不作方法学术评价
+N11,0,0.0e+00,0.0e+00,PASS (24/24),88.02 MB (< 2 GB),True,Batch 7 StepEMA+ 硬门控 8 折×3 种子，同步对照 Base_Sealed 与 N06
+N12,0,0.0e+00,0.0e+00,PASS (24/24),85.09 MB (< 2 GB),True,Batch 7 StepEMA+ 硬门控 8 折×3 种子，同步对照 Base_Sealed 与 N06

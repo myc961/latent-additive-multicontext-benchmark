@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""One-click integrity, recomputation, link, image, and privacy verification for this repository."""
+"""One-click integrity, recomputation, link/anchor, image, and privacy verification for this repository."""
 from pathlib import Path
 import re
 import sys
+from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -10,6 +11,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parent
 DATA = REPO / "data"
 PLOTS = REPO / "plots"
+BYLOSS_PLOTS = REPO / "byloss" / "plots"
 
 # Build privacy regex without embedding literal forbidden tokens in source
 _FORBIDDEN_PARTS = [
@@ -32,45 +34,90 @@ SAFE_RE = re.compile("(?i)(?:" + "|".join(_FORBIDDEN_PARTS) + ")")
 ASCII_PATH_RE = re.compile(r"^[a-zA-Z0-9._/-]+$")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+ANCHOR_RE = re.compile(r'<a\s+id="([^"]+)"\s*></a>')
+HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.MULTILINE)
 MAX_FILE_BYTES = 5 * 1024 * 1024
 
 
+def github_slug(heading: str) -> str:
+    s = heading.strip().lower()
+    s = re.sub(r"[`*_~]", "", s)
+    s = re.sub(r"[^\w\u4e00-\u9fff\s-]", "", s)
+    s = re.sub(r"\s+", "-", s)
+    return s
+
+
+def extract_anchors(md_text: str) -> set[str]:
+    anchors = set(ANCHOR_RE.findall(md_text))
+    for h in HEADING_RE.findall(md_text):
+        anchors.add(github_slug(h))
+    return anchors
+
+
 def check_files_and_privacy():
-    files = [p for p in sorted(REPO.rglob("*")) if p.is_file() and ".git" not in p.parts]
+    files = [
+        p for p in sorted(REPO.rglob("*"))
+        if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts
+    ]
     assert files, "Repository is empty"
+    png_count = 0
     for p in files:
         rel = p.relative_to(REPO).as_posix()
         assert ASCII_PATH_RE.fullmatch(rel), f"Non-ASCII or invalid path: {rel}"
         sz = p.stat().st_size
-        assert sz < MAX_FILE_BYTES, f"File too large ({sz} B): {rel}"
+        assert 0 < sz < MAX_FILE_BYTES, f"Invalid file size ({sz} B): {rel}"
         if p.suffix == ".png":
             with Image.open(p) as im:
                 assert not im.info, f"PNG metadata present in {rel}: {im.info}"
+                w, h = im.size
+                assert w >= 400 and h >= 200, f"Unexpected tiny PNG {rel}: {(w, h)}"
                 im.verify()
+            png_count += 1
+        elif p.suffix == ".zip":
+            with ZipFile(p) as zf:
+                names = zf.namelist()
+                assert names, f"Empty ZIP: {rel}"
+                for name in names:
+                    txt = zf.read(name).decode("utf-8")
+                    m = SAFE_RE.search(txt)
+                    assert not m, f"Privacy violation inside {rel}:{name}: {m.group(0)!r}"
         else:
             assert p.suffix in (".md", ".csv", ".py"), f"Unexpected extension: {rel}"
             txt = p.read_text(encoding="utf-8")
             m = SAFE_RE.search(txt)
             assert not m, f"Privacy violation in {rel}: {m.group(0)!r}"
-    print(f"[PASS] Files, ASCII paths, size (<5MB), PNG verify, privacy scan: {len(files)} files")
+    print(
+        f"[PASS] Files, ASCII paths, size (<5MB), {png_count} PNGs verified, ZIP & text privacy scan: {len(files)} files"
+    )
     return files
 
 
 def check_markdown_links():
     md_files = sorted(REPO.rglob("*.md"))
+    anchor_cache = {
+        md.resolve(): extract_anchors(md.read_text(encoding="utf-8"))
+        for md in md_files
+    }
     link_count = 0
+    anchor_count = 0
     img_counts = {}
     for md in md_files:
         rel = md.relative_to(REPO).as_posix()
         txt = md.read_text(encoding="utf-8")
         for target in LINK_RE.findall(txt):
-            if target.startswith(("http://", "https://", "mailto:", "#")):
+            if target.startswith(("http://", "https://", "mailto:")):
                 continue
-            path_part = target.split("#", 1)[0]
-            if not path_part:
-                continue
-            resolved = (md.parent / path_part).resolve()
+            if "#" in target:
+                path_part, frag = target.split("#", 1)
+            else:
+                path_part, frag = target, ""
+            resolved = md.resolve() if not path_part else (md.parent / path_part).resolve()
             assert resolved.exists(), f"Broken link in {rel}: {target}"
+            assert str(resolved).startswith(str(REPO.resolve())), f"Link escapes repo in {rel}: {target}"
+            if frag:
+                assert resolved in anchor_cache, f"Anchor target is not Markdown in {rel}: {target}"
+                assert frag in anchor_cache[resolved], f"Broken anchor #{frag} in {rel} -> {target}"
+                anchor_count += 1
             link_count += 1
         imgs = []
         for target in IMG_RE.findall(txt):
@@ -78,17 +125,44 @@ def check_markdown_links():
             assert resolved.exists() and resolved.suffix == ".png", f"Invalid image in {rel}: {target}"
             imgs.append(resolved.relative_to(REPO).as_posix())
         img_counts[rel] = imgs
-    print(f"[PASS] Markdown relative links & images: {link_count} links across {len(md_files)} pages")
+    print(
+        f"[PASS] Markdown relative links & anchors: {link_count} links ({anchor_count} anchor checks), "
+        f"0 broken across {len(md_files)} pages"
+    )
 
-    # Hard assertions on figure placement across all pages
+    # Hard assertions on all 35 method detail pages (5 mandatory sections each)
     method_pages = sorted((REPO / "methods").glob("*.md"))
-    assert len(method_pages) == 11, f"Expected 11 methods/*.md pages, got {len(method_pages)}"
+    assert len(method_pages) == 35, f"Expected 35 methods/*.md pages, got {len(method_pages)}"
     for mp in method_pages:
         rel = mp.relative_to(REPO).as_posix()
         txt = mp.read_text(encoding="utf-8")
-        assert len(img_counts[rel]) >= 1, f"Method page missing embedded figure: {rel}"
-        assert '<a id="figures"></a>' in txt, f"Method page missing #figures anchor: {rel}"
-        assert "[结果图](#figures)" in txt, f"Method page missing top [结果图](#figures) link: {rel}"
+        for req_hdr in [
+            "## 一、方法介绍",
+            "## 二、完整实测结果表",
+            "## 三、反例与审计状态",
+            "## 四、配对散点图",
+            "## 五、",
+            '<a id="figures"></a>',
+            '<a id="curves"></a>',
+            "[配对散点图](#figures)",
+            "[训练/验证曲线](#curves)",
+        ]:
+            assert req_hdr in txt, f"Method page {rel} missing required section/anchor: {req_hdr}"
+        plots_imgs = [x for x in img_counts[rel] if x.startswith("plots/")]
+        byloss_imgs = [x for x in img_counts[rel] if x.startswith("byloss/plots/")]
+        assert len(plots_imgs) >= 1, f"Method page {rel} missing scatter plot in plots/"
+        assert len(byloss_imgs) >= 1, f"Method page {rel} missing curve/diagnostic plot in byloss/plots/"
+
+    # Check screening.md links all 27 candidates and sources.md links all 35 methods
+    scr_txt = (REPO / "screening.md").read_text(encoding="utf-8")
+    src_txt = (REPO / "sources.md").read_text(encoding="utf-8")
+    for mp in method_pages:
+        assert f"methods/{mp.name}" in src_txt, f"sources.md missing link to methods/{mp.name}"
+    for m_id in [
+        "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12",
+        "M11a", "M11c", "M11e", "N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09", "N10", "N11", "N12",
+    ]:
+        assert f"methods/{m_id}.md" in scr_txt, f"screening.md missing link to methods/{m_id}.md"
 
     diag_pages = sorted((REPO / "diagnostics").glob("*.md"))
     assert len(diag_pages) == 3, f"Expected 3 diagnostics/*.md pages, got {len(diag_pages)}"
@@ -103,22 +177,43 @@ def check_markdown_links():
         assert len(img_counts[page_rel]) >= min_imgs, f"{page_rel} expected >={min_imgs} imgs, got {len(img_counts[page_rel])}"
         assert '<a id="figures"></a>' in txt, f"{page_rel} missing #figures anchor"
 
-    all_pngs = {p.relative_to(REPO).as_posix() for p in sorted(PLOTS.glob("*.png"))}
-    assert len(all_pngs) >= 16, f"Expected >=16 PNGs in plots/, got {len(all_pngs)}"
-    plots_idx = "plots/README.md"
-    assert plots_idx in img_counts, "Missing plots/README.md"
-    indexed_pngs = set(img_counts[plots_idx])
-    missing_from_idx = all_pngs - indexed_pngs
-    assert not missing_from_idx, f"PNGs not embedded in plots/README.md: {missing_from_idx}"
+    # Plot index coverage.  The 40 current scatter/overview figures are kept
+    # alongside 11 legacy method figures from the previous release.
+    all_plots = {p.relative_to(REPO).as_posix() for p in sorted(PLOTS.glob("*.png"))}
+    legacy_names = {
+        "plots/method_09_results.png", "plots/method_10_results.png",
+        "plots/method_Base.png", "plots/method_LA_FMM.png",
+        "plots/method_Linear_Ridge.png", "plots/method_M11e.png",
+        "plots/method_N06.png", "plots/method_N09_main24.png",
+        "plots/method_N09a.png", "plots/method_Stage2_CondFlowRes.png",
+        "plots/method_TrackA_SoftVeto.png",
+    }
+    assert legacy_names <= all_plots, f"Missing legacy plots: {legacy_names - all_plots}"
+    current_plots = all_plots - legacy_names
+    assert len(current_plots) == 40, f"Expected 40 current PNGs in plots/, got {len(current_plots)}"
+    assert len(all_plots) == 51, f"Expected 51 PNGs including legacy plots, got {len(all_plots)}"
+    missing_plots = all_plots - set(img_counts["plots/README.md"])
+    assert not missing_plots, f"PNGs not embedded in plots/README.md: {missing_plots}"
+
+    all_byloss = {p.relative_to(REPO).as_posix() for p in sorted(BYLOSS_PLOTS.glob("*.png"))}
+    assert len(all_byloss) == 43, f"Expected 43 PNGs in byloss/plots/, got {len(all_byloss)}"
+    missing_byloss = all_byloss - set(img_counts["byloss/plots/README.md"])
+    assert not missing_byloss, f"PNGs not embedded in byloss/plots/README.md: {missing_byloss}"
 
     readme_txt = (REPO / "README.md").read_text(encoding="utf-8")
     assert len(img_counts["README.md"]) == 0, f"README.md should keep figures in hyperlink pages, found {img_counts['README.md']}"
-    for req_link in ["plots/README.md", "diagnostics/pert-encoder-layernorm.md#figures", "contexts6.md#figures"]:
-        assert req_link in readme_txt, f"README.md missing figure entry hyperlink: {req_link}"
+    for req_link in [
+        "plots/README.md",
+        "byloss/plots/README.md",
+        "diagnostics/pert-encoder-layernorm.md#figures",
+        "contexts6.md#figures",
+    ]:
+        assert req_link in readme_txt, f"README.md missing hyperlink: {req_link}"
 
     print(
-        f"[PASS] Figure coverage: 11/11 methods/*.md, 3/3 diagnostics/*.md, contexts6.md, screening.md, "
-        f"plots/README.md ({len(indexed_pngs)}/{len(all_pngs)} PNGs), and clean README.md hyperlinks verified"
+        f"[PASS] Method & figure coverage: 35/35 methods/*.md (5/5 sections each), "
+        f"40/40 current + 11/11 legacy plots/ PNGs, 43/43 byloss/plots/ PNGs, "
+        f"27/27 screening.md links, 35/35 sources.md links"
     )
 
 
@@ -156,6 +251,8 @@ def check_recomputation():
         "track_a_groups.csv",
         "phase1_09_10_groups.csv",
         "screening_funnel.csv",
+        "screening_v12_groups.csv",
+        "method_audit_summary.csv",
         "ranking_summary.csv",
     ]
     tables = {}
@@ -218,7 +315,28 @@ def check_recomputation():
             assert err < 1e-6, f"Recomputation mismatch {scope}/{m}/{col}: {err}"
         checked += 1
 
-    print(f"[PASS] Recomputed all {checked} rows in ranking_summary.csv (max abs diff = {max_err:.3e} < 1e-6)")
+    # Also recompute screening_funnel.csv from screening_v12_groups.csv
+    sf = tables["screening_funnel.csv"]
+    sg = tables["screening_v12_groups.csv"]
+    max_scr_err = 0.0
+    for _, r in sf.iterrows():
+        sub = sg[(sg["batch_id"] == r["batch_id"]) & (sg["method"] == r["method"])]
+        for ds, prefix in [("GSE90063", "gse90063"), ("GSE211862", "gse211862")]:
+            d = sub[sub["dataset"] == ds]
+            assert len(d) == int(r["n_groups_per_dataset"]), (r["batch_id"], r["method"], ds)
+            for col_g, col_f in [
+                ("cosine_logfc", f"{prefix}_cosine"),
+                ("delta_cos_vs_ref", f"{prefix}_delta_cos_vs_ref"),
+                ("rmse", f"{prefix}_rmse"),
+            ]:
+                err = abs(float(d[col_g].mean()) - float(r[col_f]))
+                max_scr_err = max(max_scr_err, err)
+                assert err < 1e-6, f"Screening mismatch {r['method']}/{ds}/{col_f}: {err}"
+
+    print(
+        f"[PASS] Recomputed all {checked} rows in ranking_summary.csv (max diff = {max_err:.3e}) "
+        f"and all {len(sf)} rows in screening_funnel.csv (max diff = {max_scr_err:.3e})"
+    )
 
     # Cross-check key numbers appear verbatim in Markdown pages
     md_checks = [
