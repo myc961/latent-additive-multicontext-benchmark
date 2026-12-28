@@ -1,0 +1,230 @@
+{
+  "GSE211862": {
+    "vs_N09+CondFlowRes": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "wins": 0,
+      "wilcoxon_p": null
+    },
+    "vs_Base": {
+      "n": 12,
+      "delta_mean": 0.011989580945939647,
+      "wins": 8,
+      "wilcoxon_p": 0.10986328125
+    },
+    "vs_Base+CondFlowRes": {
+      "n": 12,
+      "delta_mean": 0.01198636715869523,
+      "wins": 8,
+      "wilcoxon_p": 0.10986328125
+    },
+    "vs_Base+LA-FMM": {
+      "n": 12,
+      "delta_mean": 0.01198636974570237,
+      "wins": 8,
+      "wilcoxon_p": 0.10986328125
+    },
+    "vs_N09+MeanCorr": {
+      "n": 12,
+      "delta_mean": 7.90330683536622e-09,
+      "wins": 8,
+      "wilcoxon_p": 0.30535847348767864
+    },
+    "vs_Linear-Ridge-Additive-MeanCorr": {
+      "n": 12,
+      "delta_mean": 0.044426172053337924,
+      "wins": 9,
+      "wilcoxon_p": 0.09228515625
+    }
+  },
+  "GSE211862_rep1_24h": {
+    "vs_N09+CondFlowRes": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "wins": 0,
+      "wilcoxon_p": null
+    },
+    "vs_Base": {
+      "n": 12,
+      "delta_mean": 0.02133548756440481,
+      "wins": 8,
+      "wilcoxon_p": 0.10986328125
+    },
+    "vs_Base+CondFlowRes": {
+      "n": 12,
+      "delta_mean": 0.021332730849583953,
+      "wins": 8,
+      "wilcoxon_p": 0.10986328125
+    },
+    "vs_Base+LA-FMM": {
+      "n": 12,
+      "delta_mean": 0.02133277306954066,
+      "wins": 8,
+      "wilcoxon_p": 0.10986328125
+    },
+    "vs_N09+MeanCorr": {
+      "n": 12,
+      "delta_mean": -4.9670537497862694e-09,
+      "wins": 4,
+      "wilcoxon_p": 0.6830913983096087
+    },
+    "vs_Linear-Ridge-Additive-MeanCorr": {
+      "n": 12,
+      "delta_mean": 0.08047575834724638,
+      "wins": 11,
+      "wilcoxon_p": 0.0009765625
+    }
+  },
+  "GSE211862_rep1_72h": {
+    "vs_N09+CondFlowRes": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "wins": 0,
+      "wilcoxon_p": null
+    },
+    "vs_Base": {
+      "n": 12,
+      "delta_mean": 0.026693088726864905,
+      "wins": 11,
+      "wilcoxon_p": 0.0048828125
+    },
+    "vs_Base+CondFlowRes": {
+      "n": 12,
+      "delta_mean": 0.026693087899022628,
+      "wins": 11,
+      "wilcoxon_p": 0.0048828125
+    },
+    "vs_Base+LA-FMM": {
+      "n": 12,
+      "delta_mean": 0.026693085208535177,
+      "wins": 11,
+      "wilcoxon_p": 0.0048828125
+    },
+    "vs_N09+MeanCorr": {
+      "n": 12,
+      "delta_mean": 4.967053731282552e-09,
+      "wins": 7,
+      "wilcoxon_p": 0.39690141583381333
+    },
+    "vs_Linear-Ridge-Additive-MeanCorr": {
+      "n": 12,
+      "delta_mean": 0.06567920573676625,
+      "wins": 10,
+      "wilcoxon_p": 0.02099609375
+    }
+  },
+  "GSE90063": {
+    "vs_N09+CondFlowRes": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "wins": 0,
+      "wilcoxon_p": null
+    },
+    "vs_Base": {
+      "n": 12,
+      "delta_mean": -0.057563893083069056,
+      "wins": 0,
+      "wilcoxon_p": 0.00048828125
+    },
+    "vs_Base+CondFlowRes": {
+      "n": 12,
+      "delta_mean": -0.05756391460696855,
+      "wins": 0,
+      "wilcoxon_p": 0.00048828125
+    },
+    "vs_Base+LA-FMM": {
+      "n": 12,
+      "delta_mean": -0.05756390384501881,
+      "wins": 0,
+      "wilcoxon_p": 0.00048828125
+    },
+    "vs_N09+MeanCorr": {
+      "n": 12,
+      "delta_mean": 6.622738316086618e-09,
+      "wins": 8,
+      "wilcoxon_p": 0.1831405869978473
+    },
+    "vs_Linear-Ridge-Additive-MeanCorr": {
+      "n": 12,
+      "delta_mean": 0.04589052953653866,
+      "wins": 11,
+      "wilcoxon_p": 0.01611328125
+    }
+  },
+  "GSE90063_BMDC_LPS_3h": {
+    "vs_N09+CondFlowRes": {
+      "n": 18,
+      "delta_mean": 0.0,
+      "wins": 0,
+      "wilcoxon_p": null
+    },
+    "vs_Base": {
+      "n": 18,
+      "delta_mean": -0.01766957342624664,
+      "wins": 7,
+      "wilcoxon_p": 0.0599365234375
+    },
+    "vs_Base+CondFlowRes": {
+      "n": 18,
+      "delta_mean": -0.01766963579036572,
+      "wins": 7,
+      "wilcoxon_p": 0.0599365234375
+    },
+    "vs_Base+LA-FMM": {
+      "n": 18,
+      "delta_mean": -0.017669553558031716,
+      "wins": 7,
+      "wilcoxon_p": 0.0599365234375
+    },
+    "vs_N09+MeanCorr": {
+      "n": 18,
+      "delta_mean": -1.1093086666222638e-07,
+      "wins": 3,
+      "wilcoxon_p": 0.00157928466796875
+    },
+    "vs_Linear-Ridge-Additive-MeanCorr": {
+      "n": 18,
+      "delta_mean": 0.1750694684408329,
+      "wins": 18,
+      "wilcoxon_p": 7.62939453125e-06
+    }
+  },
+  "GSE90063_K562_13d": {
+    "vs_N09+CondFlowRes": {
+      "n": 18,
+      "delta_mean": 0.0,
+      "wins": 0,
+      "wilcoxon_p": null
+    },
+    "vs_Base": {
+      "n": 18,
+      "delta_mean": 0.007216055084157871,
+      "wins": 18,
+      "wilcoxon_p": 7.62939453125e-06
+    },
+    "vs_Base+CondFlowRes": {
+      "n": 18,
+      "delta_mean": 0.007216057291737305,
+      "wins": 18,
+      "wilcoxon_p": 7.62939453125e-06
+    },
+    "vs_Base+LA-FMM": {
+      "n": 18,
+      "delta_mean": 0.00721606612205506,
+      "wins": 18,
+      "wilcoxon_p": 7.62939453125e-06
+    },
+    "vs_N09+MeanCorr": {
+      "n": 18,
+      "delta_mean": 6.1679056923619804e-18,
+      "wins": 10,
+      "wilcoxon_p": 1.0
+    },
+    "vs_Linear-Ridge-Additive-MeanCorr": {
+      "n": 18,
+      "delta_mean": 0.023373416176548714,
+      "wins": 18,
+      "wilcoxon_p": 7.62939453125e-06
+    }
+  }
+}

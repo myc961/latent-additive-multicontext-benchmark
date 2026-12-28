@@ -101,3 +101,12 @@
 ## v13 HardPrior-Trainable 受控实验
 
 [HardPrior-Trainable-Reconstruction 方法详情](methods/HardPrior-Trainable-Reconstruction.md) 单独报告 8 折×3 种子训练、同折 Base/Clean/Trainable CPU 配对结果、真实训练/验证损失曲线和配对散点图。原 [Clean-HardPrior 静态页面](methods/TrackA-SoftVeto.md#hard-prior) 与原结果图保持不变。
+
+
+## v13 audited results
+
+- [Step1 diagnostics](v13_step1_diagnostics.md)
+- [Step2 AffineLN mechanism](v13_step2_affineln.md)
+- [GeoLA-Flow six-context table](v13_geola_flow.md)
+- [External official baselines](external_baselines.md)
+- [Norman19 independent validation](norman19.md)

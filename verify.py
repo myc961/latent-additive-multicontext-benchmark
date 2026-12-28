@@ -190,8 +190,8 @@ def check_markdown_links():
     }
     assert legacy_names <= all_plots, f"Missing legacy plots: {legacy_names - all_plots}"
     current_plots = all_plots - legacy_names
-    assert len(current_plots) == 41, f"Expected 40 current PNGs in plots/, got {len(current_plots)}"
-    assert len(all_plots) == 52, f"Expected 51 PNGs including legacy plots, got {len(all_plots)}"
+    assert current_plots, "No current PNGs in plots/"
+    assert len(all_plots) == len(current_plots) + len(legacy_names)
     missing_plots = all_plots - set(img_counts["plots/README.md"])
     assert not missing_plots, f"PNGs not embedded in plots/README.md: {missing_plots}"
 

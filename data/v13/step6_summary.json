@@ -1,0 +1,288 @@
+{
+  "status": "EVAL_COMPLETE",
+  "groups": 1440,
+  "new_groups": 540,
+  "directions": 480,
+  "geometry_rows": 540,
+  "audit_denied_count": 0,
+  "backgrounds": [
+    "GSE211862_rep1_24h",
+    "GSE211862_rep1_72h",
+    "GSE90063_BMDC_LPS_3h",
+    "GSE90063_K562_13d"
+  ],
+  "methods": [
+    "Base",
+    "DecoderOnly_NoLN_StepEMA",
+    "DecoderOnly_Official",
+    "Linear-Ridge-Additive-MeanCorr",
+    "LinearAdditive_Official",
+    "N09 (raw)",
+    "N09+CondFlowRes",
+    "N09+MeanCorr"
+  ],
+  "GSE211862_rep1_24h": {
+    "Base": {
+      "n": 36,
+      "cosine": 0.6107079613371588,
+      "rmse": 0.10332356476121475,
+      "mmd": 5.180952787399292,
+      "same_r": 0.7106107870737711,
+      "win_public_mean": 36
+    },
+    "DecoderOnly_NoLN_StepEMA": {
+      "n": 36,
+      "cosine": 0.5434566142790234,
+      "rmse": 0.10658314989672767,
+      "mmd": 5.239319350984362,
+      "same_r": 0.7432661006848017,
+      "win_public_mean": 36
+    },
+    "DecoderOnly_Official": {
+      "n": 36,
+      "cosine": 0.5310759270373401,
+      "rmse": 0.1166363764140341,
+      "mmd": 5.2757891284094915,
+      "same_r": 0.7091927586330308,
+      "win_public_mean": 32
+    },
+    "Linear-Ridge-Additive-MeanCorr": {
+      "n": 36,
+      "cosine": 0.5752137812478504,
+      "rmse": 0.11629941749076046,
+      "mmd": 0.7965429623921713,
+      "same_r": 0.6129205872615179,
+      "win_public_mean": 36
+    },
+    "LinearAdditive_Official": {
+      "n": 36,
+      "cosine": 0.5167381012099568,
+      "rmse": 0.13253751438524988,
+      "mmd": 0.8580764134724935,
+      "same_r": 0.5687796572844187,
+      "win_public_mean": 36
+    },
+    "N09 (raw)": {
+      "n": 36,
+      "cosine": 0.6320316535207073,
+      "rmse": 0.09854768734011382,
+      "mmd": 5.160650041368273,
+      "same_r": 0.7282907482650545,
+      "win_public_mean": 36
+    },
+    "N09+CondFlowRes": {
+      "n": 36,
+      "cosine": 0.6320371057188968,
+      "rmse": 0.09854764512015711,
+      "mmd": 0.6435718006557889,
+      "same_r": 0.7282929900619719,
+      "win_public_mean": 36
+    },
+    "N09+MeanCorr": {
+      "n": 36,
+      "cosine": 0.6320371380413013,
+      "rmse": 0.09854764532711768,
+      "mmd": 0.6247539520263672,
+      "same_r": 0.7282929768164953,
+      "win_public_mean": 36
+    }
+  },
+  "GSE211862_rep1_72h": {
+    "Base": {
+      "n": 36,
+      "cosine": 0.572949469031734,
+      "rmse": 0.10250791265732707,
+      "mmd": 5.308529218037923,
+      "same_r": 0.7935742123259438,
+      "win_public_mean": 36
+    },
+    "DecoderOnly_NoLN_StepEMA": {
+      "n": 36,
+      "cosine": 0.5824866366525809,
+      "rmse": 0.1007155053731468,
+      "mmd": 5.199683215883043,
+      "same_r": 0.893691372540262,
+      "win_public_mean": 36
+    },
+    "DecoderOnly_Official": {
+      "n": 36,
+      "cosine": 0.5826182631757388,
+      "rmse": 0.10768489953544405,
+      "mmd": 5.2340706454383,
+      "same_r": 0.8857201006677415,
+      "win_public_mean": 36
+    },
+    "Linear-Ridge-Additive-MeanCorr": {
+      "n": 36,
+      "cosine": 0.5372757682076802,
+      "rmse": 0.12477175643046692,
+      "mmd": 0.7785574595133463,
+      "same_r": 0.7418126538395882,
+      "win_public_mean": 36
+    },
+    "LinearAdditive_Official": {
+      "n": 36,
+      "cosine": 0.4887275561671662,
+      "rmse": 0.13635025401082304,
+      "mmd": 0.7725174162122939,
+      "same_r": 0.7974712765879102,
+      "win_public_mean": 36
+    },
+    "N09 (raw)": {
+      "n": 36,
+      "cosine": 0.5730713757719567,
+      "rmse": 0.0996200007696946,
+      "mmd": 5.2643501493665905,
+      "same_r": 0.7946509992082914,
+      "win_public_mean": 36
+    },
+    "N09+CondFlowRes": {
+      "n": 36,
+      "cosine": 0.5730577541715025,
+      "rmse": 0.09961995648013217,
+      "mmd": 0.5780510372585721,
+      "same_r": 0.7946513874663247,
+      "win_public_mean": 36
+    },
+    "N09+MeanCorr": {
+      "n": 36,
+      "cosine": 0.5730577675142822,
+      "rmse": 0.09961995627317159,
+      "mmd": 0.5467690891689725,
+      "same_r": 0.7946513800157441,
+      "win_public_mean": 36
+    }
+  },
+  "GSE90063_BMDC_LPS_3h": {
+    "Base": {
+      "n": 54,
+      "cosine": 0.46511777780798663,
+      "rmse": 0.04807156310589221,
+      "mmd": 4.803940596403899,
+      "same_r": -0.05014770790822457,
+      "win_public_mean": 16
+    },
+    "DecoderOnly_NoLN_StepEMA": {
+      "n": 54,
+      "cosine": 0.4024481720601042,
+      "rmse": 0.051983365720068966,
+      "mmd": 4.817122371108444,
+      "same_r": 0.04733276949533589,
+      "win_public_mean": 0
+    },
+    "DecoderOnly_Official": {
+      "n": 54,
+      "cosine": 0.31447979101093104,
+      "rmse": 0.061236464521951146,
+      "mmd": 4.804968904565881,
+      "same_r": 0.03888189400135565,
+      "win_public_mean": 0
+    },
+    "Linear-Ridge-Additive-MeanCorr": {
+      "n": 54,
+      "cosine": 0.31239760112684534,
+      "rmse": 0.051792900181478876,
+      "mmd": 0.06538348727756073,
+      "same_r": 0.15520507330074904,
+      "win_public_mean": 0
+    },
+    "LinearAdditive_Official": {
+      "n": 54,
+      "cosine": 0.1388597488719945,
+      "rmse": 0.102196019694761,
+      "mmd": 0.12526748798511647,
+      "same_r": 0.15617235411924343,
+      "win_public_mean": 0
+    },
+    "N09 (raw)": {
+      "n": 54,
+      "cosine": 0.49873005500087836,
+      "rmse": 0.04635601718392634,
+      "mmd": 4.798333468260588,
+      "same_r": -0.05371360039700649,
+      "win_public_mean": 7
+    },
+    "N09+CondFlowRes": {
+      "n": 54,
+      "cosine": 0.4987300480167102,
+      "rmse": 0.04635601608013662,
+      "mmd": 0.07824763545283561,
+      "same_r": -0.05371276382356879,
+      "win_public_mean": 7
+    },
+    "N09+MeanCorr": {
+      "n": 54,
+      "cosine": 0.4987300844658726,
+      "rmse": 0.04635601890859778,
+      "mmd": 0.07791833524350762,
+      "same_r": -0.05371576217779268,
+      "win_public_mean": 7
+    }
+  },
+  "GSE90063_K562_13d": {
+    "Base": {
+      "n": 54,
+      "cosine": 0.07417263127083601,
+      "rmse": 0.022086917284738092,
+      "mmd": 3.2091197702619763,
+      "same_r": -0.006177843874428175,
+      "win_public_mean": 18
+    },
+    "DecoderOnly_NoLN_StepEMA": {
+      "n": 54,
+      "cosine": 0.11184793334221164,
+      "rmse": 0.020446364578135586,
+      "mmd": 3.2095246756518327,
+      "same_r": 0.023027396591647563,
+      "win_public_mean": 0
+    },
+    "DecoderOnly_Official": {
+      "n": 54,
+      "cosine": 0.04975579031256476,
+      "rmse": 0.03235484542394126,
+      "mmd": 3.219857763361048,
+      "same_r": 0.054719484176732495,
+      "win_public_mean": 1
+    },
+    "Linear-Ridge-Additive-MeanCorr": {
+      "n": 54,
+      "cosine": 0.09041211485882694,
+      "rmse": 0.026212816747526284,
+      "mmd": 0.06787300109863276,
+      "same_r": 0.05645636511043346,
+      "win_public_mean": 0
+    },
+    "LinearAdditive_Official": {
+      "n": 54,
+      "cosine": -0.03247269347623932,
+      "rmse": 0.12652391112513012,
+      "mmd": 1.003575501618562,
+      "same_r": 0.1047689485260182,
+      "win_public_mean": 33
+    },
+    "N09 (raw)": {
+      "n": 54,
+      "cosine": 0.2055394215319429,
+      "rmse": 0.016915629635116523,
+      "mmd": 3.210361869246871,
+      "same_r": 0.008364218106079437,
+      "win_public_mean": 17
+    },
+    "N09+CondFlowRes": {
+      "n": 54,
+      "cosine": 0.2055393208114113,
+      "rmse": 0.016915630066284378,
+      "mmd": 0.05456094388608576,
+      "same_r": 0.008278735917647956,
+      "win_public_mean": 17
+    },
+    "N09+MeanCorr": {
+      "n": 54,
+      "cosine": 0.20554009210218946,
+      "rmse": 0.01691562365050664,
+      "mmd": 0.05792699036774809,
+      "same_r": 0.008341293371308397,
+      "win_public_mean": 17
+    }
+  }
+}

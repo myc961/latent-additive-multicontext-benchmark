@@ -396,3 +396,20 @@ FAIL（Batch 7 硬门控淘汰：GSE211862 显著弱于 N06，远逊于同批 N0
 - [HardPrior-Trainable paired scatter](scatter_HardPrior_Trainable_Reconstruction.png)
 
 ![HardPrior-Trainable paired scatter](scatter_HardPrior_Trainable_Reconstruction.png)
+
+
+## v13 plots
+
+- `v13_real_loss_curve.png`
+- `v13_step2_affineln_geometry.png`
+- `v13_step3_geola_flow.png`
+- `v13_step4_external_baselines.png`
+- `v13_step5_norman19.png`
+- `v13_step6_external_baselines.png`
+
+![v13 real loss](v13_real_loss_curve.png)
+![v13 Step2 geometry](v13_step2_affineln_geometry.png)
+![v13 GeoLA-Flow](v13_step3_geola_flow.png)
+![v13 Step4 baselines](v13_step4_external_baselines.png)
+![v13 Norman19](v13_step5_norman19.png)
+![v13 Step6 baselines](v13_step6_external_baselines.png)
