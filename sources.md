@@ -112,7 +112,7 @@ C_AffineLN_StepEMA、N13–N16、GeoLA-Flow、DecoderOnly_NoLN_StepEMA、D_sub/D
 | `N03.md` | Loshchilov、Hutter，2017。SGDR 余弦退火。Morales-Brotons、Vogels、Hendrikx，EPFL/Inria，2024。EMA 动态。 | 轮级 EMA 与 Cosine 组合是项目适配。 | [SGDR arXiv](https://arxiv.org/abs/1608.03983) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) |
 | `N04.md` | Jordan 等，2024。Muon 技术说明。Morales-Brotons 等，EPFL/Inria，2024。EMA 研究。 | 解码器保守步长和轮级 EMA 是项目消融适配。 | [Muon](https://github.com/KellerJordan/Muon) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) |
 | `N05.md` | 未找到 `N05_ZeroOrigin_PertCenter` 独立论文。 | `f_pert(0)=0` 是项目自定义边界假设，LayerNorm 仅为诊断背景。 | [LayerNorm arXiv](https://arxiv.org/abs/1607.06450)（背景） |
-| `N06.md` | Morales-Brotons、Vogels、Hendrikx，EPFL/Inria，2024。EMA 训练动态。Patsenker、Li、Kluger，Yale，2023。EMA 动力学。Li 等，ICLR 2023。TWA。Ajroldi、Orvieto、Geiping，2025。权重平均基准。Polyak、Juditsky，1992。经典等权轨迹平均。 | StepEMA 递推和验证使用 EMA 权重。衰减序列、fit.py 接入、门控和结果是项目适配。Polyak–Ruppert 等权平均与 StepEMA 明确区分。 | [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) · [EMA arXiv](https://arxiv.org/abs/2411.18704) · [Patsenker arXiv](https://arxiv.org/abs/2310.13854) · [TWA OpenReview](https://openreview.net/forum?id=8wbnpOJY-f) · [TWA code](https://github.com/nblt/TWA) · [Ajroldi PMLR](https://proceedings.mlr.press/v267/ajroldi25a.html) · [Polyak–Juditsky DOI](https://doi.org/10.1137/0330046) · [PyTorch AveragedModel](https://pytorch.org/docs/stable/generated/torch.optim.swa_utils.AveragedModel.html) |
+| `N06.md` | 主出处限定为 2022 年以后。Wortsman 等，ICML 2022，Model soups，讨论现代权重平均。Patsenker、Li、Kluger，ICML 2023 Workshop，讨论深度学习权重 EMA 的稳定性及动力学。其他近年背景包括 Morales-Brotons 等 2024 EMA 研究、Li 等 2023 ICLR TWA 与 Ajroldi 等 2025 ICML 权重平均基准。Polyak、Juditsky，1992 仅作 Polyak–Ruppert 等权轨迹平均的历史背景。 | `d_t` 递推和验证使用 EMA 权重。`d_t = β_t d_{t-1} + (1-β_t) θ_t`、`β_t = min(0.995, (1+t)/(10+t))`、PerturBench `fit.py` 接入、门控和结果均为本项目 StepEMA 适配，不把项目递推说成论文原算法，也不声称论文验证了本项目单细胞结果。 | [Wortsman PMLR](https://proceedings.mlr.press/v162/wortsman22a.html) · [Patsenker ML Anthology](https://mlanthology.org/icmlw/2023/patsenker2023icmlw-exponential/) · [Patsenker OpenReview](https://openreview.net/pdf?id=oUrxGelGmf) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) · [EMA arXiv](https://arxiv.org/abs/2411.18704) · [Patsenker arXiv](https://arxiv.org/abs/2310.13854) · [TWA OpenReview](https://openreview.net/forum?id=8wbnpOJY-f) · [TWA code](https://github.com/nblt/TWA) · [Ajroldi PMLR](https://proceedings.mlr.press/v267/ajroldi25a.html) · [Polyak–Juditsky DOI](https://doi.org/10.1137/0330046) · [PyTorch AveragedModel](https://pytorch.org/docs/stable/generated/torch.optim.swa_utils.AveragedModel.html) |
 | `N07.md` | Loshchilov、Hutter，2019。AdamW 解耦权重衰减。Srivastava 等，University of Toronto，2014。Dropout。 | 关闭 Dropout 与 AdamW 组合是项目排查适配。 | [AdamW arXiv](https://arxiv.org/abs/1711.05101) · [AdamW code](https://github.com/loshchil/AdamW-and-SGDW) · [Dropout JMLR](https://jmlr.org/papers/v15/srivastava14a.html) |
 | `N08.md` | Huber，1964。Huber 损失。Barron，Google Research，2019。连续鲁棒损失族。 | Pseudo-Huber 参数和重构损失接入是项目适配。 | [Huber DOI](https://doi.org/10.1214/aoms/1177703732) · [Barron arXiv](https://arxiv.org/abs/1701.03077) · [SmoothL1](https://pytorch.org/docs/stable/generated/torch.nn.SmoothL1Loss.html) |
 | `N09.md` | Ba、Kiros、Hinton，University of Toronto，2016。LayerNorm。Morales-Brotons 等，2024。EMA。 | NoLN+StepEMA 联合臂和球面瓶颈诊断是项目自定义。 | [LayerNorm arXiv](https://arxiv.org/abs/1607.06450) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) |
@@ -125,11 +125,12 @@ C_AffineLN_StepEMA、N13–N16、GeoLA-Flow、DecoderOnly_NoLN_StepEMA、D_sub/D
 
 ### N06 近年 EMA 文献的口径说明
 
-1. Morales-Brotons、Vogels、Hendrikx 的 2024 TMLR 论文直接评估深度学习权重 EMA，并讨论衰减和验证选择。这是 N06 最接近的近年原始研究。
-2. Patsenker、Li、Kluger 的 2023 论文分析 EMA 动力学并提出 BELAY，属于机制研究，不是 N06 的实现来源。
-3. Li 等的 TWA 在 2023 ICLR 学习历史权重的可训练系数。N06 使用固定递推衰减，不是 TWA。
-4. Ajroldi、Orvieto、Geiping 的 2025 ICML 工作在 AlgoPerf 比较 EMA、LAWA 和检查点平均，提供近年的跨架构评测背景。
-5. Polyak–Ruppert 的经典轨迹平均是等权平均，N06 的 StepEMA 是指数加权平均。N06 的具体衰减序列、PerturBench 接入、门控和结果均为项目适配，未找到 N06 独立论文。
+1. Wortsman 等的 2022 ICML Model soups 讨论多个 fine-tuned 模型的权重平均，为现代权重平均提供背景。
+2. Morales-Brotons、Vogels、Hendrikx 的 2024 TMLR 论文直接评估深度学习权重 EMA，并讨论衰减和验证选择。这是 N06 最接近的近年原始研究。
+3. Patsenker、Li、Kluger 的 2023 论文分析 EMA 动力学并提出 BELAY，属于机制研究，不是 N06 的实现来源。
+4. Li 等的 TWA 在 2023 ICLR 学习历史权重的可训练系数。N06 使用固定递推衰减，不是 TWA。
+5. Ajroldi、Orvieto、Geiping 的 2025 ICML 工作在 AlgoPerf 比较 EMA、LAWA 和检查点平均，提供近年的跨架构评测背景。
+6. Polyak–Ruppert 的经典轨迹平均是等权平均，N06 的 StepEMA 是指数加权平均。N06 的具体衰减序列、PerturBench 接入、门控和结果均为项目适配，未找到 N06 独立论文。
 
 ### 逐页证据边界
 
