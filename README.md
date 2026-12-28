@@ -1,18 +1,4 @@
-# v13 五页主导航
-
-- [v13 机理与 AffineLN](v13_step2_affineln.md)
-- [GeoLA-Flow 六背景总表](v13_geola_flow.md)
-- [六背景官方外部基线与跨架构迁移](external_baselines.md)
-- [Norman19 独立验证](norman19.md)
-- [BMDC3h 与方向 C 复核](v13_step1_diagnostics.md)
-
-## v13 顶刊冲刺总览
-
-- **六背景 84 向**：N09 NoLN + StepEMA 的跨背景主干比较覆盖 6 个背景、84 个方向。主干结果保留原版两路编码器、潜在特征相加和原解码器，新增分支只在对应专题页中单独标注。
-- **DecoderOnly 跨架构 NoLN 迁移**：Step4/Step6 页面分别给出 DecoderOnly_Official 与 DecoderOnly_NoLN_StepEMA 的 Cosine、RMSE、MMD、same_r 和负表达条目数，逐背景保留原始口径。
-- **Norman19 前向/反向核心数值**：Task 5A 为 27 个未见双扰动，Task 5B 为 15 个未见单靶。独立拆分审计记录 504/504 均值非负投影、max_mean_drift=1.91e-6、负表达=0。
-- **专题页入口**：见上方五个直达链接。表格、p 值、配对散点图和几何图分别链接到 data/v13 CSV/JSON 与 plots/README.md。
-# LatentAdditive · 六背景单靶零测与核心机制突破
+# LatentAdditive · N09 NoLN＋StepEMA 与 Norman19 结果边界
 
 ## 三个已实锤的模型漏洞与核心发现
 
@@ -100,6 +86,30 @@
 
 > **结果图入口**：[查看六背景 84 方向结果图（N09 / 分布保真 / 方向 C）](contexts6.md#figures) · [全部散点图与结果图索引（40 张）](plots/README.md)
 
+## Norman19：N09 NoLN＋StepEMA 结果与 DECO 对照边界
+
+Norman19 是独立于 GSE90063 与 GSE211862 的 Perturb-seq 数据集。本仓库按 `data/v13/norman19_actual_splits_verified.json` 锁定拆分，并在同一口径下记录原版 LatentAdditive 与 N09。N09 去除 `pert_encoder` 的 LayerNorm，再加入 StepEMA；`Base_LA_Official` 保留原版两路编码器、潜在特征相加和原解码器，可作为本仓库“普通 add”对照。仓库没有另一个独立命名为 `ordinary_add` 的 Norman19 行，因此不另造对照。
+
+- **Forward_Combo**：27 个未见双扰动测试条件，`step5_groups.csv` 中每个方法 81 行（3 个种子）。
+- **Reverse_Single**：15 个未见单靶测试条件，每个方法 45 行（3 个种子）。
+- 结果表、几何审计、配对检验和拆分 JSON 均保留在 [Norman19 详情页](norman19.md) 与 [`data/v13/`](data/v13/step5_groups.csv)；这里的数字只复述现有 CSV/JSON，不接触隐藏测试真值。
+
+| 任务 | 方法 | 行数 | Cosine logFC | RMSE | MMD PCA | same_r | 胜公共均值 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Forward_Combo | `Base_LA_Official` | 81 | 0.809679 | 0.064207 | 8.663626 | 0.863423 | 0.975309 |
+| Forward_Combo | `N09a_NoLN_Only` | 81 | 0.793237 | 0.068781 | 8.768424 | 0.825005 | 0.938272 |
+| Forward_Combo | `N09_NoLN_StepEMA` | 81 | 0.823045 | 0.065673 | 8.763905 | 0.841330 | 0.938272 |
+| Reverse_Single | `Base_LA_Official` | 45 | 0.736854 | 0.062247 | 7.271093 | 0.797998 | 0.911111 |
+| Reverse_Single | `N09a_NoLN_Only` | 45 | 0.775699 | 0.057855 | 7.189748 | 0.815654 | 0.977778 |
+| Reverse_Single | `N09_NoLN_StepEMA` | 45 | 0.806517 | 0.057627 | 7.230599 | 0.821651 | 1.000000 |
+
+这些均值来自现有 `step5_groups.csv` 的方法行，不能把单一指标或单一任务写成总体优越。N09、N09a、原版 Base 之间的逐条件统计和反例仍以 [`step5_pairwise_tests.json`](data/v13/step5_pairwise_tests.json) 及图表为准。
+
+### DECO 的出处、对照数据和指标
+
+- 论文中的 **DECO** 全名是 *De-correlating expression in gene-set analysis*，作者 Dougu Nam，*Bioinformatics* 26(18):i511–i516（2010），DOI [10.1093/bioinformatics/btq380](https://doi.org/10.1093/bioinformatics/btq380)。[Oxford 原文](https://academic.oup.com/bioinformatics/article/26/18/i511/205888) 与 [PMC 全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC2935420/) 均说明它通过基因集表达相关结构的去相关来校正 GSA 偏差，论文给出的程序地址为 `ftp://deco.nims.re.kr/pub`。
+- DECO 的论文对照是模拟及真实基因表达的**基因集分析**，报告经验 P 值、灵敏度和特异度等 GSA 结果。它不是本仓库这种细胞级扰动响应预测器，论文也没有使用 Norman19 的固定拆分或本页的 Cosine logFC、RMSE、MMD PCA、same_r、var_r、cov Fro、Top-50 W1 指标。
+- 远程仓库的 `data/v13/step5_groups.csv`、`step5_condition_means.csv`、`step5_pairwise_tests.json` 及历史报告中都没有 DECO 方法行、Norman19 DECO 预测值或同一测试条件上的官方实现输出。因此当前只能给出 `Base_LA_Official`/N09 的仓库内结果，**不能声称 N09 或普通 add 优于或劣于 DECO，也不能填入 DECO 数字**。需要同一 Norman19 拆分、同一预测输出和预先锁定的共同指标后，才有资格做跨方法比较。
 ## 发布范围与历史衔接
 
 - **归档时间范围**：2026-12-25 之后新增并通过审计的正式实验成果，涵盖：v12 Cosine 漏斗全记录与 Stage 3–7（含 2×2 因子消融与 4 新背景 60 向泛化）、v8 Stage 1（主 24 向 10 法纯 CPU 同口径与方向 C 严格统计）及 Stage 3（4 新背景 7 臂分布保真与方向 C 60 向复现）、v7 Track A（静态 STRING v12 先验无污染软否决与事故对照）、以及衔接上一版缺失的 Phase 1 收官两项（`09 中心化 Sinkhorn` 与 `10 纯 Monge Gap`）。
@@ -112,17 +122,3 @@
 
 [GSE211862 12方向](gse211862.md#ranking) · [历史9方向](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [结果图索引](plots/README.md) · [方法与出处](sources.md) · [数据与复算](data/README.md) · [返回表首](#ranking)
 
-## v13 HardPrior-Trainable 受控实验
-
-[HardPrior-Trainable-Reconstruction 方法详情](methods/HardPrior-Trainable-Reconstruction.md) 单独报告 8 折×3 种子训练、同折 Base/Clean/Trainable CPU 配对结果、真实训练/验证损失曲线和配对散点图。原 [Clean-HardPrior 静态页面](methods/TrackA-SoftVeto.md#hard-prior) 与原结果图保持不变。
-
-
-## v13 中文专题索引
-
-- [v13 机理与 AffineLN](v13_step2_affineln.md)
-- [GeoLA-Flow 六背景总表](v13_geola_flow.md)
-- [六背景官方外部基线与跨架构迁移](external_baselines.md)
-- [Norman19 独立验证](norman19.md)
-- [BMDC3h 与方向 C 复核](v13_step1_diagnostics.md)
-
-文献与方法适配边界见 [sources.md](sources.md#v13-专题页方法出处2026-12-28-补录)。真实损失曲线只在存在 trace/history 时生成，当前缺失项在专题页登记。
