@@ -127,3 +127,12 @@
 ![方向 C 零训练失败预警](plots/track_c_warning_84dirs.png)
 
 [GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [散点图索引](plots/README.md) · [损失曲线索引](byloss/plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+
+
+## v13 audited additions
+
+- [Step1 diagnostics](v13_step1_diagnostics.md)
+- [Step2 AffineLN mechanism](v13_step2_affineln.md)
+- [GeoLA-Flow](v13_geola_flow.md)
+- [External official baselines](external_baselines.md)
+- [Norman19](norman19.md)
