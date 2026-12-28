@@ -80,3 +80,57 @@
 ### v13 项目适配与证据边界
 
 C_AffineLN_StepEMA、N13–N16、GeoLA-Flow、DecoderOnly_NoLN_StepEMA、D_sub/D_tri/R_BC 审计、StepEMA 规则及所有 loss/geometry 图卡均为本项目适配或仓库内对照命名，未找到独立正式论文，页面已明确标注。目标仓库目前未发现 Step2_AffineLN、Step4/Step6 外部基线或 Step5 Norman19 的 trace.json/history CSV，因此只能保留已有 PNG 和缺口说明，不能生成伪造训练曲线。
+## methods/*.md 文献出处逐页登记（2026-12-28）
+
+本表对应 `methods/` 下全部详情页。论文方法、官方实现、项目适配和未找到直接论文的情况分开记录。页面中的数据表、图、曲线和反例正文保持原样。
+
+| 详情页 | 作者或机构、年份与主要功能 | 与页面模块的关系和边界 | DOI / OpenReview / arXiv / 官方代码 |
+|---|---|---|---|
+| `09.md` | Feydy、Séjourné、Vialard、Amari、Trouvé、Peyré，Inria/ENS，2019。Sinkhorn divergence 在 OT 与 MMD 间比较分布。 | 去偏公式有论文出处，批内中心化和训练接入是项目适配。 | [PMLR](https://proceedings.mlr.press/v89/feydy19a.html) · [arXiv](https://arxiv.org/abs/1810.08278) · [POT](https://github.com/PythonOT/POT) |
+| `10.md` | Uscidda、Cuturi，ENS/Meta AI，2023。Monge Gap 衡量传输映射的 c-最优性偏差。 | 固定 16 步和 PerturBench 训练损失是项目适配。 | [PMLR](https://proceedings.mlr.press/v202/uscidda23a.html) · [arXiv](https://arxiv.org/abs/2302.04953) · [OTT-JAX](https://github.com/ott-jax/ott) |
+| `Base.md` | Wu、Wershof、Schmon 等，Altos Labs，2025。PerturBench 统一扰动评测。 | 保留官方 LatentAdditive 基线，六背景封存口径是项目发布。 | [DOI](https://doi.org/10.52202/085713-3225) · [arXiv](https://arxiv.org/abs/2408.10609) · [官方仓](https://github.com/altoslabs/perturbench) |
+| `HardPrior-Trainable-Reconstruction.md` | Szklarczyk、Kirsch、Koutrouli 等，STRING 团队，2023。STRING 12 蛋白关联网络。 | 先验来源有论文，重构损失与训练流程是项目自定义，未找到逐位相同论文。 | [DOI](https://doi.org/10.1093/nar/gkac1000) · [STRING](https://string-db.org/) |
+| `LA-FMM.md` | Lipman、Chen、Ben-Hamu、Nickel、Le 等，Meta AI/Weizmann，2023。Conditional Flow Matching。Bunne 等，2023。CellOT 单细胞神经 OT。 | 边际流匹配和非负均值回调是项目后处理适配。 | [Flow Matching OpenReview](https://openreview.net/forum?id=PqvMRDCJT9t) · [Flow Matching code](https://github.com/facebookresearch/flow_matching) · [CellOT DOI](https://doi.org/10.1038/s41592-023-01969-x) |
+| `Linear-Ridge.md` | Hoerl、Kennard，Ohio State University，1970。岭回归稳定共线线性估计。 | 线性加性、MeanCorr 和 Ctrl-Only 是项目透明基线。 | [DOI](https://doi.org/10.1080/00401706.1970.10488634) · [Ridge docs](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html) |
+| `M01.md` | Kubo，东京大学，1966。涨落–耗散定理和线性响应。 | 协方差谱滤波、网格超参和零重训筛查是项目适配，未找到 CIPHER_FDT 论文。 | [DOI](https://doi.org/10.1088/0034-4885/29/1/306) · [IOP](https://iopscience.iop.org/article/10.1088/0034-4885/29/1/306) |
+| `M02.md` | Chen、Zou，Stanford，2023/2025。GenePT 用文本嵌入表示基因和细胞。STRING 团队，2023。 | 外部表示有出处，LOO alpha 插值是项目适配。 | [GenePT DOI](https://doi.org/10.1101/2023.10.16.562533) · [GenePT code](https://github.com/yiqunchen/GenePT) · [STRING DOI](https://doi.org/10.1093/nar/gkac1000) |
+| `M03.md` | Hoerl、Kennard，1970。岭回归和核正则化背景。 | Zo1 Kernel Head、低秩残差和 LOO 选参是项目自定义，未找到同名论文。 | [DOI](https://doi.org/10.1080/00401706.1970.10488634) · [KernelRidge docs](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html) |
+| `M04.md` | Finn、Abbeel、Levine，Stanford/UC Berkeley，2017。MAML 跨任务少步适应。 | 6→1 伪体查询任务和梯度缩放是项目适配。 | [PMLR](https://proceedings.mlr.press/v70/finn17a.html) · [arXiv](https://arxiv.org/abs/1703.03400) |
+| `M05.md` | Huber，UC Berkeley，1964。Huber 鲁棒损失。Barron，Google Research，2019。连续鲁棒损失族。 | 伪体 logFC 辅助项和权重是项目原创适配。 | [Huber DOI](https://doi.org/10.1214/aoms/1177703732) · [Barron arXiv](https://arxiv.org/abs/1701.03077) · [SmoothL1](https://pytorch.org/docs/stable/generated/torch.nn.SmoothL1Loss.html) |
+| `M06.md` | Aitken，University of Edinburgh，1935。广义最小二乘。 | 条件反平方根权重和训练损失接入是项目简化适配。 | [DOI](https://doi.org/10.1017/S0370164600014346) · [GLS docs](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.GLS.html) |
+| `M07.md` | 未找到 `M07_Algebraic_Closure` 独立论文。 | 输出差分代数闭合是项目自定义假设。CPA 仅为任务背景，不能冒充出处。 | [CPA DOI](https://doi.org/10.15252/msb.202211517)（背景） |
+| `M08.md` | Higgins 等，DeepMind，2017。beta-VAE 解耦潜表示。 | Split-Latent 切分和不变性损失是项目结构适配。 | [arXiv](https://arxiv.org/abs/1611.06261) · [DeepMind](https://deepmind.google/research/publications/beta-vae-learning-basic-visual-concepts-with-a-constrained-variational-framework/) |
+| `M09.md` | Tibshirani，Stanford，1996。LASSO L1 稀疏回归。 | 零扰动锚定和差分稀疏正则是项目适配。 | [DOI](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) · [Lasso docs](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html) |
+| `M10.md` | Bunne 等，ETH Zurich/Novartis，2023。CellOT 神经 OT 单细胞响应。 | 批内 Sinkhorn 对照配对和 25 步规则是项目采样适配。 | [CellOT DOI](https://doi.org/10.1038/s41592-023-01969-x) · [官方仓](https://github.com/bunnech/cellot) · [Sinkhorn arXiv](https://arxiv.org/abs/1306.0895) |
+| `M11.md` | Jordan、Jin、Boza、You、Cesista、Newhouse、Bernstein，2024。Muon 隐藏层二维矩阵正交化动量。首发是技术说明和代码。 | 全部二维权重接入及训练参数是项目适配，无 DOI 论文可填。 | [Muon 说明](https://kellerjordan.github.io/posts/muon/) · [官方仓](https://github.com/KellerJordan/Muon) |
+| `M11a.md` | Jordan 等，2024。Muon 技术说明和官方实现。 | 编码器/解码器分层消融是项目自定义。 | [说明](https://kellerjordan.github.io/posts/muon/) · [官方仓](https://github.com/KellerJordan/Muon) |
+| `M11c.md` | Izmailov、Podoprikhin、Garipov、Vetrov、Wilson，CMU 等，2018。SWA 尾部权重平均。Muon 来源为 Jordan 等 2024。 | Top-5 选择和 Muon 组合是项目适配。 | [SWA arXiv](https://arxiv.org/abs/1803.05407) · [PyTorch SWA](https://pytorch.org/docs/stable/optim.html#stochastic-weight-averaging) · [Muon](https://github.com/KellerJordan/Muon) |
+| `M11e.md` | Jordan 等，2024。Muon 技术说明。 | 仅解码器二维参数的分层范围是项目适配，无 DOI 论文。 | [说明](https://kellerjordan.github.io/posts/muon/) · [官方仓](https://github.com/KellerJordan/Muon) |
+| `M12.md` | Kwon、Kim、Yoon、Han，2021。ASAM 自适应锐度感知最小化。Izmailov 等，2018。SWA。 | ASAM+Top-5 SWA 组合和调度是项目适配。 | [ASAM arXiv](https://arxiv.org/abs/2102.11600) · [SWA arXiv](https://arxiv.org/abs/1803.05407) |
+| `N01.md` | Roohani、Huang、Leskovec，Stanford，2024。GEARS 图增强基因扰动预测。 | 3 靶图残差、零初始化投影和 LA 接入是项目适配。 | [DOI](https://doi.org/10.1038/s41587-023-01905-6) · [GEARS code](https://github.com/snap-stanford/GEARS) |
+| `N02.md` | Zhang、Cissé、Dauphin、Lopez-Paz，MIT/FAIR，2018。mixup 凸组合增强。 | 扰动剂量超立方体和 Beta 参数是项目适配。 | [ICLR OpenReview](https://openreview.net/forum?id=r1Ddp1-Rb) · [arXiv](https://arxiv.org/abs/1710.09412) |
+| `N03.md` | Loshchilov、Hutter，2017。SGDR 余弦退火。Morales-Brotons、Vogels、Hendrikx，EPFL/Inria，2024。EMA 动态。 | 轮级 EMA 与 Cosine 组合是项目适配。 | [SGDR arXiv](https://arxiv.org/abs/1608.03983) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) |
+| `N04.md` | Jordan 等，2024。Muon 技术说明。Morales-Brotons 等，EPFL/Inria，2024。EMA 研究。 | 解码器保守步长和轮级 EMA 是项目消融适配。 | [Muon](https://github.com/KellerJordan/Muon) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) |
+| `N05.md` | 未找到 `N05_ZeroOrigin_PertCenter` 独立论文。 | `f_pert(0)=0` 是项目自定义边界假设，LayerNorm 仅为诊断背景。 | [LayerNorm arXiv](https://arxiv.org/abs/1607.06450)（背景） |
+| `N06.md` | Morales-Brotons、Vogels、Hendrikx，EPFL/Inria，2024。EMA 训练动态。Patsenker、Li、Kluger，Yale，2023。EMA 动力学。Li 等，ICLR 2023。TWA。Ajroldi、Orvieto、Geiping，2025。权重平均基准。Polyak、Juditsky，1992。经典等权轨迹平均。 | StepEMA 递推和验证使用 EMA 权重。衰减序列、fit.py 接入、门控和结果是项目适配。Polyak–Ruppert 等权平均与 StepEMA 明确区分。 | [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) · [EMA arXiv](https://arxiv.org/abs/2411.18704) · [Patsenker arXiv](https://arxiv.org/abs/2310.13854) · [TWA OpenReview](https://openreview.net/forum?id=8wbnpOJY-f) · [TWA code](https://github.com/nblt/TWA) · [Ajroldi PMLR](https://proceedings.mlr.press/v267/ajroldi25a.html) · [Polyak–Juditsky DOI](https://doi.org/10.1137/0330046) · [PyTorch AveragedModel](https://pytorch.org/docs/stable/generated/torch.optim.swa_utils.AveragedModel.html) |
+| `N07.md` | Loshchilov、Hutter，2019。AdamW 解耦权重衰减。Srivastava 等，University of Toronto，2014。Dropout。 | 关闭 Dropout 与 AdamW 组合是项目排查适配。 | [AdamW arXiv](https://arxiv.org/abs/1711.05101) · [AdamW code](https://github.com/loshchil/AdamW-and-SGDW) · [Dropout JMLR](https://jmlr.org/papers/v15/srivastava14a.html) |
+| `N08.md` | Huber，1964。Huber 损失。Barron，Google Research，2019。连续鲁棒损失族。 | Pseudo-Huber 参数和重构损失接入是项目适配。 | [Huber DOI](https://doi.org/10.1214/aoms/1177703732) · [Barron arXiv](https://arxiv.org/abs/1701.03077) · [SmoothL1](https://pytorch.org/docs/stable/generated/torch.nn.SmoothL1Loss.html) |
+| `N09.md` | Ba、Kiros、Hinton，University of Toronto，2016。LayerNorm。Morales-Brotons 等，2024。EMA。 | NoLN+StepEMA 联合臂和球面瓶颈诊断是项目自定义。 | [LayerNorm arXiv](https://arxiv.org/abs/1607.06450) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) |
+| `N09a.md` | Ba、Kiros、Hinton，University of Toronto，2016。LayerNorm。 | 仅关闭 LayerNorm 的因子消融是项目适配，无 N09a 独立论文。 | [LayerNorm arXiv](https://arxiv.org/abs/1607.06450) |
+| `N10.md` | Defazio、Yang、Mehta、Mishchenko、Khaled、Cutkosky，Meta/Google/Samsung/Princeton/Boston University，2024。Schedule-Free Learning。 | 计划中的 x/z/y 接入有论文和官方代码，页面数值受 zero_grad 事故影响，不能评价原方法。 | [NeurIPS DOI](https://doi.org/10.52202/079017-0320) · [arXiv](https://arxiv.org/abs/2405.15682) · [官方仓](https://github.com/facebookresearch/schedule_free) |
+| `N11.md` | 未找到 `N11_StepEMA_MultiCtrl_K4` 独立论文。Monte Carlo 降方差是一般思想，StepEMA 见 N06。 | K=4 重采样、平均损失和 StepEMA 是项目自定义扩展。 | [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) · [AveragedModel](https://pytorch.org/docs/stable/generated/torch.optim.swa_utils.AveragedModel.html) |
+| `N12.md` | Srivastava 等，University of Toronto，2014。Dropout。Morales-Brotons 等，EPFL/Inria，2024。EMA。 | 基因级 15% Dropout 和 StepEMA 组合是项目适配。 | [Dropout JMLR](https://jmlr.org/papers/v15/srivastava14a.html) · [EMA OpenReview](https://openreview.net/forum?id=2M9CUnYnBA) · [PyTorch Dropout](https://pytorch.org/docs/stable/generated/torch.nn.Dropout.html) |
+| `Stage2-CondFlowRes.md` | Lipman、Chen、Ben-Hamu、Nickel、Le 等，Meta AI/Weizmann，2023。Conditional Flow Matching。 | 冻结均值、PCA 残差流、非负回调和 MeanCorr 对照是项目适配。 | [OpenReview](https://openreview.net/forum?id=PqvMRDCJT9t) · [arXiv](https://arxiv.org/abs/2210.02747) · [官方仓](https://github.com/facebookresearch/flow_matching) |
+| `TrackA-SoftVeto.md` | Szklarczyk、Kirsch、Koutrouli 等，STRING 团队，2023。STRING 12 网络。 | SoftVeto、潜空间插值和 Clean/Legacy 审计是项目自定义。 | [DOI](https://doi.org/10.1093/nar/gkac1000) · [STRING](https://string-db.org/) |
+
+### N06 近年 EMA 文献的口径说明
+
+1. Morales-Brotons、Vogels、Hendrikx 的 2024 TMLR 论文直接评估深度学习权重 EMA，并讨论衰减和验证选择。这是 N06 最接近的近年原始研究。
+2. Patsenker、Li、Kluger 的 2023 论文分析 EMA 动力学并提出 BELAY，属于机制研究，不是 N06 的实现来源。
+3. Li 等的 TWA 在 2023 ICLR 学习历史权重的可训练系数。N06 使用固定递推衰减，不是 TWA。
+4. Ajroldi、Orvieto、Geiping 的 2025 ICML 工作在 AlgoPerf 比较 EMA、LAWA 和检查点平均，提供近年的跨架构评测背景。
+5. Polyak–Ruppert 的经典轨迹平均是等权平均，N06 的 StepEMA 是指数加权平均。N06 的具体衰减序列、PerturBench 接入、门控和结果均为项目适配，未找到 N06 独立论文。
+
+### 逐页证据边界
+
+项目自定义或未找到直接论文的页面已在对应详情页明确标注。所有论文链接只说明概念或外部方法来源，不把项目臂名、结果数字、损失曲线或失败反例归因于外部论文。

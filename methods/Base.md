@@ -141,3 +141,12 @@ PerturBench 官方 LatentAdditive 基线实现。前向路径为：`z_cell = gen
 ![原版 LA（Base_Sealed） GSE211862 真实训练验证损失曲线](../byloss/plots/GSE211862_Base.png)
 
 [首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [配对散点图](#figures) · [训练/验证曲线](#curves)
+## 文献与项目适配边界（2026-12-28）
+
+**原始出处** Yan Wu、Esther Wershof、Sebastian M. Schmon 等（Altos Labs，2025）发布 PerturBench，用统一的扰动数据、模型接口和多指标评测协议比较单细胞扰动预测方法。
+
+**与本页对应** `Base_Sealed` 保留 PerturBench LatentAdditive 官方主干和 `fit.py` 训练口径，作为本仓库各改动的封存基线。
+
+**项目边界** 本页的 `Base_Sealed` 命名、六背景拆分、审计门控与汇总表是项目发布口径。PerturBench 论文不包含本仓库的后续 v12/v13 适配或成绩。
+
+**可核验链接** [NeurIPS DOI 10.52202/085713-3225](https://doi.org/10.52202/085713-3225) · [arXiv:2408.10609](https://arxiv.org/abs/2408.10609) · [官方仓](https://github.com/altoslabs/perturbench)

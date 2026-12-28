@@ -172,3 +172,12 @@
 ![Linear-Ridge / DirectSub / Ctrl-Only 真实落盘指标诊断图](../byloss/plots/diag_Linear_Ridge.png)
 
 [首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [配对散点图](#figures) · [训练/验证曲线](#curves)
+## 文献与项目适配边界（2026-12-28）
+
+**原始出处** Arthur E. Hoerl、Robert W. Kennard（Ohio State University，1970）提出岭回归，用 L2 惩罚稳定共线设计下的线性估计。scikit-learn 和 statsmodels 提供公开实现。
+
+**与本页对应** `Linear-Ridge-Additive-MeanCorr` 使用闭式岭回归拟合可见条件的线性加性效应，`Linear-DirectSub` 与 `Ctrl-Only` 是透明对照。
+
+**项目边界** 特征矩阵、可见条件选择、MeanCorr 后处理和零扰动对照是项目自定义基线，不是 Hoerl–Kennard 论文中的单细胞扰动预测方法。
+
+**可核验链接** [Hoerl–Kennard DOI](https://doi.org/10.1080/00401706.1970.10488634) · [scikit-learn Ridge 文档](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html) · [statsmodels 官方仓](https://github.com/statsmodels/statsmodels)

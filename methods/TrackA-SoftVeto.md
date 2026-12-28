@@ -161,3 +161,12 @@
 ![TrackA 无污染软否决 / 硬先验 真实落盘指标诊断图](../byloss/plots/diag_TrackA_SoftVeto.png)
 
 [首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [配对散点图](#figures) · [训练/验证曲线](#curves)
+## 文献与项目适配边界（2026-12-28）
+
+**原始出处** Damian Szklarczyk、Rebecca Kirsch、Mikaela Koutrouli 等（STRING 团队，EMBL、苏黎世大学、哥本哈根大学，2023）发布 STRING 12 蛋白关联网络。
+
+**与本页对应** `Clean-SoftVeto-ExtBio` 使用冻结 STRING 图生成潜空间先验，SoftVeto 依据可见一致性衰减或否决该先验。
+
+**项目边界** SoftVeto 门控、潜空间插值、Clean/Legacy 划分和事故审计均为项目自定义。STRING 论文不包含本页的 LatentAdditive 适配。
+
+**可核验链接** [STRING 2023 DOI 10.1093/nar/gkac1000](https://doi.org/10.1093/nar/gkac1000) · [STRING 官方站点](https://string-db.org/) · [项目出处索引](../sources.md)

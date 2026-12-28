@@ -171,3 +171,12 @@
 ![Stage2_CondFlowRes GSE211862 真实训练验证损失曲线](../byloss/plots/GSE211862_Stage2-CondFlowRes.png)
 
 [首页（GSE90063 12方向）](../README.md#ranking) · [GSE211862 12方向](../gse211862.md#ranking) · [历史9方向](../small9.md#ranking) · [六背景84方向](../contexts6.md#contexts) · [初筛漏斗](../screening.md) · [散点图索引](../plots/README.md) · [损失曲线索引](../byloss/plots/README.md) · [方法与出处](../sources.md) · [指标定义](../columns.md) · [数据与复算](../data/README.md) · [配对散点图](#figures) · [训练/验证曲线](#curves)
+## 文献与项目适配边界（2026-12-28）
+
+**原始出处** Yaron Lipman、Ricky T. Q. Chen、Heli Ben-Hamu、Maximilian Nickel、Matt Le 等（Meta AI、Weizmann Institute，2023）提出 Conditional Flow Matching。
+
+**与本页对应** `Stage2_CondFlowRes` 在冻结主干均值后，于训练可见残差的 PCA 空间拟合条件流向量场，再做非负截断和均值回调。
+
+**项目边界** 冻结均值、PCA=32、非负精确回调和 Base＋MeanCorr 对照均为项目自定义，不能把本页结果当作 Flow Matching 原论文结果。
+
+**可核验链接** [OpenReview](https://openreview.net/forum?id=PqvMRDCJT9t) · [arXiv:2210.02747](https://arxiv.org/abs/2210.02747) · [Meta 官方代码](https://github.com/facebookresearch/flow_matching)

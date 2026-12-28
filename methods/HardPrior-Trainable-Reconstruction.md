@@ -77,3 +77,12 @@
 - [`scripts/run_hardprior_trainable_gpu.py`](../scripts/run_hardprior_trainable_gpu.py)
 - [`scripts/run_hardprior_eval_cpu.py`](../scripts/run_hardprior_eval_cpu.py)
 [训练/验证曲线](#curves)
+## 文献与项目适配边界（2026-12-28）
+
+**原始出处** Damian Szklarczyk、Rebecca Kirsch、Mikaela Koutrouli 等（STRING 团队，EMBL、苏黎世大学、哥本哈根大学，2023）发布 STRING 12 蛋白关联网络，用于整合蛋白互作与功能关联证据。
+
+**与本页对应** 训练正则使用冻结 STRING v12 先验作为可见条件的外部网络信息。
+
+**项目边界** `HardPrior-Trainable-Reconstruction` 的损失系数、训练重构流程和同折评测是项目自定义，未找到与本页逐位相同的独立论文或官方实现。公开 Clean-HardPrior 不足以支持逐位复现，页面已有这一限制和失败反例。
+
+**可核验链接** [STRING 2023 DOI 10.1093/nar/gkac1000](https://doi.org/10.1093/nar/gkac1000) · [STRING 官方站点](https://string-db.org/) · [STRING 研究引用页](https://trust.string-db.org/cgi/access?footer_active_subpage=archive)
