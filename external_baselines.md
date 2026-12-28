@@ -7,3 +7,7 @@ PerturBench LinearAdditive and DecoderOnly baselines, including NoLN plus StepEM
 ![Step4](plots/v13_step4_external_baselines.png)
 
 ![Step6](plots/v13_step6_external_baselines.png)
+
+![Paired scatter](plots/v13_step4_decoder_scatter.png)
+
+![Paired scatter](plots/v13_step6_decoder_scatter.png)

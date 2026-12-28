@@ -413,3 +413,9 @@ FAIL（Batch 7 硬门控淘汰：GSE211862 显著弱于 N06，远逊于同批 N0
 ![v13 Step4 baselines](v13_step4_external_baselines.png)
 ![v13 Norman19](v13_step5_norman19.png)
 ![v13 Step6 baselines](v13_step6_external_baselines.png)
+
+![v13_step3_geola_flow_scatter.png](v13_step3_geola_flow_scatter.png)
+![v13_step4_decoder_scatter.png](v13_step4_decoder_scatter.png)
+![v13_step5_norman19_scatter.png](v13_step5_norman19_scatter.png)
+![v13_step6_decoder_scatter.png](v13_step6_decoder_scatter.png)
+![v13_step2_affineln_scatter.png](v13_step2_affineln_scatter.png)
