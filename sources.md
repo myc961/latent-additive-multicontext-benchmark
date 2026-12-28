@@ -1,5 +1,7 @@
 # 全部 35 项方法总索引、改动位置与文献出处
 
+
+
 [GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [散点图索引](plots/README.md) · [损失曲线索引](byloss/plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
 
 本页收录本仓库全部 **11 篇正式验收/外部基线方法详情页**（含 5 项锚点对照）与 **27 项 v12 Batch 1–7 初筛漏斗候选**（其中 `M11e`、`N06`、`N09` 兼具门控与全量 144 组记录，其余 24 项各具独立初筛详情页，合计 **36 篇 `methods/*.md`**）。所有主干改动均保留 LatentAdditive 原版双编码器、潜向量逐维相加与原解码器结构；后处理、静态先验与外部基线均单独标注。
@@ -59,3 +61,22 @@
 | Batch7_StepEMA_Plus | [`N12_StepEMA_InputGeneDrop`](methods/N12.md) | ①＋⑥ 步级 EMA ＋ 输入对照表达 15% 基因随机失活 | 0（无新增模型参数） | 真实 epoch 损失曲线 | `FAIL` | [散点图](methods/N12.md#figures) · [曲线/诊断](methods/N12.md#curves) |
 
 [GSE90063 · 12方向](README.md#ranking) · [GSE211862 · 12方向](gse211862.md#ranking) · [历史9方向子集](small9.md#ranking) · [六背景84方向](contexts6.md#contexts) · [初筛漏斗](screening.md) · [散点图索引](plots/README.md) · [损失曲线索引](byloss/plots/README.md) · [方法与出处](sources.md) · [指标定义](columns.md) · [数据与复算](data/README.md)
+
+## v13 专题页方法出处（2026-12-28 补录）
+
+以下来源用于说明方法的公开出处、作者/机构、年份和功能。v13 的具体臂名、数据划分、指标和适配边界仍以本仓库 data/v13 CSV/JSON 为准。
+
+| 主题 | 作者/机构与年份 | 主要功能 | 与 v13 的关系 | DOI / OpenReview / 官方仓 |
+|---|---|---|---|---|
+| Layer Normalization | Jimmy Lei Ba、Jamie Ryan Kiros、Geoffrey E. Hinton，2016 | 逐样本归一化并学习增益/偏置 | v13 Step1/Step2 的 NoLN、AffineLN 消融仅借鉴归一化定义，属于项目适配 | [arXiv:1607.06450](https://arxiv.org/abs/1607.06450)，[DOI](https://doi.org/10.48550/arXiv.1607.06450) |
+| Norman19 Perturb-seq | Thomas M. Norman 等，2019 | 组合基因扰动与单细胞表达互作测量 | v13 Step5 使用其任务背景与未见组合边界，不把本项目指标归因于原论文 | [Science DOI 10.1126/science.aax4438](https://doi.org/10.1126/science.aax4438)，[数据说明](https://virtualcellmodels.cziscience.com/dataset/norman-osteosarcoma-immune-microenvironment) |
+| Flow Matching for Generative Modeling | Yaron Lipman、Ricky T. Q. Chen、Heli Ben-Hamu、Maximilian Nickel、Matt Le，Meta AI/Weizmann，2023 | 以条件概率路径回归连续流向量场 | v13 Step3 的 CondFlowRes/GeoLA-Flow 只借鉴 flow matching 思路，属于项目适配 | [OpenReview](https://openreview.net/forum?id=PqvMRDCJT9t)，[arXiv:2210.02747](https://arxiv.org/abs/2210.02747) |
+| PerturBench | Yan Wu、Esther Wershof、Sebastian M. Schmon 等，Altos Labs，2025 | 统一扰动数据、模型和多指标评测 | v13 Step3/Step4/Step6 的六背景比较参考其跨数据集和 MMD/排名分开报告原则 | [NeurIPS DOI 10.52202/085713-3225](https://doi.org/10.52202/085713-3225)，[arXiv:2408.10609](https://arxiv.org/abs/2408.10609)，[官方仓](https://github.com/altoslabs/perturbench) |
+| GEARS | Yusuf Roohani、Kexin Huang、Jure Leskovec，2024 | 结合基因关系图预测未见单基因和多基因扰动 | 仅作为 Step4 外部神经基线背景，不等同于 DecoderOnly 结果 | [Nature Biotechnology DOI 10.1038/s41587-023-01905-6](https://doi.org/10.1038/s41587-023-01905-6)，[论文页](https://www.nature.com/articles/s41587-023-01905-6) |
+| CPA | Mohammad Lotfollahi 等，2023 | 组合扰动自编码器，建模药物/基因组合响应 | Step5 的组合任务背景参考，Base_LA/C_AffineLN/N09 不是 CPA 复现 | [Molecular Systems Biology DOI 10.15252/msb.202211517](https://doi.org/10.15252/msb.202211517)，[PubMed](https://pubmed.ncbi.nlm.nih.gov/37154091/) |
+| scGPT | Bowen Cui 等，2024 | 单细胞生成式预训练、扰动响应和反向任务 | Step4 DecoderOnly 跨架构讨论的外部背景，未写入本仓库分数 | [Nature Methods DOI 10.1038/s41592-024-02201-0](https://doi.org/10.1038/s41592-024-02201-0)，[官方仓](https://github.com/bowang-lab/scGPT) |
+| Optimal Transport survey | Mokhtar Z. et al.，2022–2023 综述 | OT、Sinkhorn 和分布距离的理论背景 | 仅用于旧版 LA-FMM/Linear-Ridge 分布对照的概念说明，v13 不将其当作训练证据 | [Recent Advances in OT](https://arxiv.org/abs/2306.16156) |
+
+### v13 项目适配与证据边界
+
+C_AffineLN_StepEMA、N13–N16、GeoLA-Flow、DecoderOnly_NoLN_StepEMA、D_sub/D_tri/R_BC 审计、StepEMA 规则及所有 loss/geometry 图卡均为本项目适配或仓库内对照命名，未找到独立正式论文，页面已明确标注。目标仓库目前未发现 Step2_AffineLN、Step4/Step6 外部基线或 Step5 Norman19 的 trace.json/history CSV，因此只能保留已有 PNG 和缺口说明，不能生成伪造训练曲线。

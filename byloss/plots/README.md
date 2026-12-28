@@ -410,3 +410,7 @@ Clean 正式版为冻结原版 Base 检查点的纯 CPU 潜空间锚定插值（
 - [HardPrior-Trainable train/validation loss](hardprior_trainable_loss.png)
 
 ![HardPrior-Trainable train validation loss](hardprior_trainable_loss.png)
+
+## v13 loss trace 状态
+
+v13 Step2 AffineLN、Step4/Step6 外部官方神经基线和 Step5 Norman19 页面需要从真实 trace.json/history CSV 生成 train/val loss 曲线卡。当前仓库只找到 data/hardprior_train_history.csv，未找到上述运行目录的 trace/history 文件，因此不添加推测曲线。已有 v13 PNG 仅作为几何、柱状或散点证据，缺口已在对应专题页和 sources.md 登记。

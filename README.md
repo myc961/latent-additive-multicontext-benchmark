@@ -1,3 +1,17 @@
+# v13 五页主导航
+
+- [v13 机理与 AffineLN](v13_step2_affineln.md)
+- [GeoLA-Flow 六背景总表](v13_geola_flow.md)
+- [六背景官方外部基线与跨架构迁移](external_baselines.md)
+- [Norman19 独立验证](norman19.md)
+- [BMDC3h 与方向 C 复核](v13_step1_diagnostics.md)
+
+## v13 顶刊冲刺总览
+
+- **六背景 84 向**：N09 NoLN + StepEMA 的跨背景主干比较覆盖 6 个背景、84 个方向。主干结果保留原版两路编码器、潜在特征相加和原解码器，新增分支只在对应专题页中单独标注。
+- **DecoderOnly 跨架构 NoLN 迁移**：Step4/Step6 页面分别给出 DecoderOnly_Official 与 DecoderOnly_NoLN_StepEMA 的 Cosine、RMSE、MMD、same_r 和负表达条目数，逐背景保留原始口径。
+- **Norman19 前向/反向核心数值**：Task 5A 为 27 个未见双扰动，Task 5B 为 15 个未见单靶。独立拆分审计记录 504/504 均值非负投影、max_mean_drift=1.91e-6、负表达=0。
+- **专题页入口**：见上方五个直达链接。表格、p 值、配对散点图和几何图分别链接到 data/v13 CSV/JSON 与 plots/README.md。
 # LatentAdditive · 六背景单靶零测与核心机制突破
 
 ## 三个已实锤的模型漏洞与核心发现
@@ -103,10 +117,12 @@
 [HardPrior-Trainable-Reconstruction 方法详情](methods/HardPrior-Trainable-Reconstruction.md) 单独报告 8 折×3 种子训练、同折 Base/Clean/Trainable CPU 配对结果、真实训练/验证损失曲线和配对散点图。原 [Clean-HardPrior 静态页面](methods/TrackA-SoftVeto.md#hard-prior) 与原结果图保持不变。
 
 
-## v13 audited results
+## v13 中文专题索引
 
-- [Step1 diagnostics](v13_step1_diagnostics.md)
-- [Step2 AffineLN mechanism](v13_step2_affineln.md)
-- [GeoLA-Flow six-context table](v13_geola_flow.md)
-- [External official baselines](external_baselines.md)
-- [Norman19 independent validation](norman19.md)
+- [v13 机理与 AffineLN](v13_step2_affineln.md)
+- [GeoLA-Flow 六背景总表](v13_geola_flow.md)
+- [六背景官方外部基线与跨架构迁移](external_baselines.md)
+- [Norman19 独立验证](norman19.md)
+- [BMDC3h 与方向 C 复核](v13_step1_diagnostics.md)
+
+文献与方法适配边界见 [sources.md](sources.md#v13-专题页方法出处2026-12-28-补录)。真实损失曲线只在存在 trace/history 时生成，当前缺失项在专题页登记。
